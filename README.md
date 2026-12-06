@@ -16,6 +16,10 @@ pay, no accounts, no telemetry.
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
+<img src="docs/images/demo.gif" alt="Bartu in the notch: music, AirPods, a message, Claude Code, a download, timers" width="760">
+
+<sub>[Watch in full quality (MP4)](docs/images/demo.mp4)</sub>
+
 <img src="docs/images/hero.png" alt="Bartu: music panel, Home dashboard, volume and charging" width="720">
 
 </div>
