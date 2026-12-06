@@ -204,6 +204,7 @@ final class AppEnvironment {
     // MARK: - Start / stop
 
     func start() {
+        BartuShortcuts.environment = self
         systemAccessibility.onChange = { [weak windowController] snapshot in
             windowController?.viewModel.accessibility = snapshot
             Log.app.info("[Accessibility] reduceMotion=\(snapshot.reduceMotion) reduceTransparency=\(snapshot.reduceTransparency) increaseContrast=\(snapshot.increaseContrast) differentiate=\(snapshot.differentiateWithoutColor)")
@@ -264,7 +265,7 @@ extension AppSettings {
         _ = (showVolumeHUD, showBrightnessHUD, replaceSystemVolumeHUD)
         _ = (showNowPlaying, systemWideNowPlaying, mediaSkipButtons, artworkAppearance, syncedLyricsEnabled, visualizerStyle)
         _ = (islandAppearance, interactionFeel, density, homeModuleOrder, hiddenHomeModules, idleNotchHoverEnabled, notchHoverSensitivity)
-        _ = (showPowerActivities, showDeviceActivities, showPrivacyActivities, showFocusActivities)
+        _ = (showPowerActivities, showDeviceActivities, showPrivacyActivities, showFocusActivities, showFileTransfers)
         _ = (shelfEnabled, shelfRetention, clipboardEnabled, clipboardPersistent, clipboardHotKeyEnabled)
         _ = (clipboardPrivateMode, clipboardExpiry, clipboardMaxItems, clipboardCapturesImages, clipboardCapturesFiles,
              clipboardIgnoredApps, clipboardEncrypted)

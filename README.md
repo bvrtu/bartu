@@ -50,6 +50,7 @@ pay, no accounts, no telemetry.
 - Volume, brightness, charging, low battery.
 - AirPods and Bluetooth headsets with per-bud battery.
 - Camera / microphone in use, Focus.
+- Downloads and file copies with live progress, then **Open**.
 - Timers, stopwatch, Pomodoro; calendar heads-ups with a Join button.
 
 <br clear="right">
@@ -132,6 +133,14 @@ with local signing you'll re-grant it after each rebuild. To avoid that,
 copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and put
 your team id there; a free Apple ID personal team works. The Weather tab
 needs a paid team with WeatherKit ([docs/WEATHERKIT_SETUP.md](docs/WEATHERKIT_SETUP.md)).
+
+## Shortcuts and Siri
+
+Bartu adds actions to the Shortcuts app: **Show in Notch** (a message with
+an SF Symbol), **Start Notch Timer**, **Start Stopwatch or Pomodoro**,
+**Stop Notch Timers**, **Open Notch Dashboard** and **Add to Notch Shelf**.
+Use them in automations, from Siri ("Start a timer in Bartu") or as a Finder
+Quick Action that sends files to the shelf.
 
 ## For tools and agents
 

@@ -20,6 +20,10 @@ struct StatusContent: Equatable, Sendable {
         case timerDone
         /// Current weather (optional ambient).
         case weather
+        /// A download / copy in progress or just finished.
+        case fileTransfer
+        /// Posted from Shortcuts ("Show in Notch").
+        case message
     }
 
     /// Semantic accents only (the island is otherwise monochrome).
@@ -47,6 +51,8 @@ struct StatusContent: Equatable, Sendable {
     var accessibilityLabel: String
     /// One peek-first action on the strip ("Join" a meeting).
     var action: Action? = nil
+    /// A ring beside the value (file transfers), 0…1.
+    var progress: Double? = nil
 
     struct Action: Equatable, Sendable {
         let title: String

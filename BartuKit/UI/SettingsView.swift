@@ -428,6 +428,7 @@ private struct LiveActivitiesPane: View {
         Section("Status") {
             Toggle("Charging and battery", isOn: $settings.showPowerActivities)
             Toggle("Headphones and speakers (Bluetooth)", isOn: $settings.showDeviceActivities)
+            Toggle("Downloads and file copies", isOn: $settings.showFileTransfers)
             Toggle("Camera and microphone in use", isOn: $settings.showPrivacyActivities)
             Toggle(isOn: $settings.showFocusActivities) { SettingLabel("Focus", experimental: true) }
             if settings.showFocusActivities, !environment.focus.isReadable {
@@ -436,7 +437,7 @@ private struct LiveActivitiesPane: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Caption("Camera and microphone: a brief notice when any app starts or stops using them — no permission is needed and nothing is recorded. Focus reads macOS's own Focus state file (read-only); if a macOS update changes it, Focus notices simply stop. Screen recording can't be detected reliably and isn't shown.")
+            Caption("Camera and microphone: a brief notice when any app starts or stops using them — no permission is needed and nothing is recorded. Focus reads macOS's own Focus state file (read-only); if a macOS update changes it, Focus notices simply stop. Screen recording can't be detected reliably and isn't shown. Downloads and copies: the progress macOS publishes for files arriving in Downloads or on the Desktop; file contents aren't read.")
         }
     }
 }

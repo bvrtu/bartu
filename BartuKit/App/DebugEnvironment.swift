@@ -346,6 +346,18 @@ final class DebugEnvironment {
             if let focus = FocusParser.activity(for: nil, new: FocusState(modeIdentifier: "com.apple.donotdisturb.mode.default", name: "Do Not Disturb", symbol: "moon.fill")) {
                 render("focus", .status(focus.content))
             }
+            // File transfers: live percent + ring, then the finished card.
+            var transfers = FileTransferBoard()
+            let download = FileTransfer(id: UUID(), name: "Xcode_27.xip", url: URL(fileURLWithPath: "/tmp/Xcode_27.xip"),
+                                        operation: .downloading, fraction: 0, startedAt: Date(timeIntervalSinceNow: -5))
+            transfers.began(download)
+            transfers.update(download.id, fraction: 0.64)
+            if case .progress(let content) = transfers.snapshot(at: Date()) { render("download", .status(content)) }
+            transfers.update(download.id, fraction: 1)
+            if case .finished(let content) = transfers.ended(download.id, at: Date()) { render("download-done", .status(content)) }
+            render("shortcut-message", .status(StatusContent(kind: .message, symbol: "cup.and.saucer.fill", tint: .indigo,
+                                                             title: "Coffee break", subtitle: "Back in 10 minutes",
+                                                             accessibilityLabel: "Coffee break")))
             if let track = env.nowPlaying.current, track.trackIdentifier?.hasPrefix("demo:") == true {
                 DebugRenderer.renderActivity(
                     IslandActivity(id: "media", priority: .passiveMedia, presentation: .compact, content: .nowPlaying(track),

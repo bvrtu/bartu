@@ -104,7 +104,7 @@ enum SettingsPane: String, CaseIterable, Identifiable, Sendable {
              .key(\.mediaSwipeAction), .key(\.artworkAppearance), .key(\.visualizerStyle), .key(\.syncedLyricsEnabled)]
         case .liveActivities:
             [.key(\.showVolumeHUD), .key(\.showBrightnessHUD), .key(\.replaceSystemVolumeHUD), .key(\.showPowerActivities),
-             .key(\.showDeviceActivities), .key(\.showPrivacyActivities), .key(\.showFocusActivities)]
+             .key(\.showDeviceActivities), .key(\.showFileTransfers), .key(\.showPrivacyActivities), .key(\.showFocusActivities)]
         case .shelf:
             [.key(\.shelfEnabled), .key(\.shelfRetention)]
         case .clipboard:

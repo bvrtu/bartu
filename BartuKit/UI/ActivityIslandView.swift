@@ -476,6 +476,26 @@ private struct TimerRing: View {
 
 /// Wings: lit glyph | value (+ battery). Strip: the same wings plus a
 /// title line and, for devices, ring gauges below the notch.
+/// A small ring that fills as a file arrives.
+private struct TransferRing: View {
+    let fraction: Double
+    let tint: Color
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(.white.opacity(0.16), lineWidth: 2.5)
+            Circle()
+                .trim(from: 0, to: max(0.03, fraction))
+                .stroke(tint, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .shadow(color: tint.opacity(0.6), radius: 3)
+        }
+        .frame(width: 15, height: 15)
+        .animation(IslandMotion.value, value: fraction)
+        .accessibilityHidden(true)
+    }
+}
+
 private struct StatusContentView: View {
     let status: StatusContent
     let layout: ActivityLayout
@@ -577,6 +597,9 @@ private struct StatusContentView: View {
             }
             if let level = status.level, !batteryIsGlyph {
                 IslandBatteryIcon(level: level, tint: isTinted ? tint : GaugeTint.battery(level), isCharging: isCharging)
+            }
+            if let progress = status.progress, progress < 1 {
+                TransferRing(fraction: progress, tint: tint)
             }
         }
         .fixedSize()

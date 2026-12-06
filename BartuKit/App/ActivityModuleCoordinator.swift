@@ -38,6 +38,8 @@ final class ActivityModuleCoordinator {
     private let dashboard: DashboardServices
     private let windowController: NotchWindowController
     let modules: Modules
+    /// Downloads / copies into Downloads and Desktop.
+    let transfers = FileTransferMonitor()
     /// Our own mic / camera users (their notices are suppressed).
     var ownsMicrophoneUse: (Date) -> Bool = { _ in false }
 
@@ -74,6 +76,23 @@ final class ActivityModuleCoordinator {
         m.power.onEvent = { [weak self] event in
             guard self?.settings.showPowerActivities == true else { return }
             self?.showStatus(PowerEventDetector.activity(for: event))
+        }
+        transfers.onEvent = { [weak self] event in
+            guard let self else { return }
+            if event != .none { Log.app.debug("[Transfer] \(String(describing: event).prefix(while: { $0 != "(" }), privacy: .public)") }
+            switch event {
+            case .progress(let content):
+                guard self.settings.showNotifications else { return }
+                self.activities.submit(id: "file.transfer", priority: .activeTimer, presentation: .compact, content: .status(content))
+            case .finished(let content):
+                guard self.settings.showNotifications else { return }
+                self.activities.submit(id: "file.transfer", priority: .trackChange, presentation: .peek,
+                                       content: .status(content), duration: 5)
+            case .clear:
+                self.activities.end("file.transfer")
+            case .none:
+                break
+            }
         }
         m.devices.onEvent = { [weak self] event in
             guard self?.settings.showDeviceActivities == true else { return }
@@ -115,6 +134,7 @@ final class ActivityModuleCoordinator {
         toggle(settings.showDeviceActivities, start: m.devices.start, stop: m.devices.stop, ids: ["device"])
         toggle(settings.showPrivacyActivities, start: m.privacy.start, stop: m.privacy.stop, ids: ["privacy.camera", "privacy.microphone"])
         toggle(settings.showFocusActivities, start: m.focus.start, stop: m.focus.stop, ids: ["focus"])
+        toggle(settings.showFileTransfers, start: transfers.start, stop: transfers.stop, ids: ["file.transfer"])
         if settings.shelfEnabled {
             windowController.dragWatcher.start()
         } else {

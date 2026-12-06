@@ -58,6 +58,7 @@ final class AppSettings {
         static let devices = "showDeviceActivities"
         static let privacy = "showPrivacyActivities"
         static let focus = "showFocusActivities"
+        static let fileTransfers = "showFileTransfers"
         static let shelf = "shelfEnabled"
         static let shelfRetention = "shelfRetention"
         static let clipboard = "clipboardHistoryEnabled"
@@ -194,6 +195,11 @@ final class AppSettings {
     /// Bluetooth audio devices connecting / disconnecting.
     var showDeviceActivities: Bool {
         didSet { defaults.set(showDeviceActivities, forKey: Key.devices) }
+    }
+
+    /// Downloads and copies into Downloads / Desktop.
+    var showFileTransfers: Bool {
+        didSet { defaults.set(showFileTransfers, forKey: Key.fileTransfers) }
     }
 
     /// Camera / microphone starting and stopping.
@@ -493,6 +499,7 @@ final class AppSettings {
         showPowerActivities = defaults.object(forKey: Key.power) as? Bool ?? true
         showDeviceActivities = defaults.object(forKey: Key.devices) as? Bool ?? true
         showPrivacyActivities = defaults.object(forKey: Key.privacy) as? Bool ?? true
+        showFileTransfers = defaults.object(forKey: Key.fileTransfers) as? Bool ?? true
         showFocusActivities = defaults.object(forKey: Key.focus) as? Bool ?? true
         shelfEnabled = defaults.object(forKey: Key.shelf) as? Bool ?? true
         shelfRetention = defaults.string(forKey: Key.shelfRetention).flatMap(ShelfRetention.init(rawValue:)) ?? .untilQuit
