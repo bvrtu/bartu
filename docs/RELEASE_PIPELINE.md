@@ -77,3 +77,9 @@ claims none. Integrating it requires:
 2. An HTTPS host for the DMG, and later the appcast.
 3. Sparkle integration, if in-app updates are wanted for 1.0. Otherwise
    ship 1.0 without an updater and say so on the download page.
+
+## Homebrew
+
+The cask lives in [bvrtu/homebrew-tap](https://github.com/bvrtu/homebrew-tap)
+(`Casks/bartu.rb`). After publishing a release, bump `version` and `sha256`
+(from `dist/<version>/SHA256SUMS`) there.

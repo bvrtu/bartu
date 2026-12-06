@@ -69,6 +69,10 @@ pay, no accounts, no telemetry.
 </p>
 
 <p align="center">
+  <img src="docs/images/downloads.png" alt="A download in progress, then the Open card" width="620">
+</p>
+
+<p align="center">
   <img src="docs/images/live-activities.png" alt="Live activities: volume, brightness, charging, battery, microphone, Focus, AirPods" width="620">
 </p>
 
@@ -77,9 +81,14 @@ screen.
 
 ## Install
 
-1. Download `Bartu-<version>.dmg` from [Releases](https://github.com/bvrtu/bartu/releases/latest).
-2. Drag Bartu to Applications and open it.
-3. Grant **Accessibility** when asked (needed to read notification banners).
+1. Download `Bartu-<version>.dmg` from [Releases](https://github.com/bvrtu/bartu/releases/latest)
+   and drag Bartu to Applications, or use Homebrew:
+   ```sh
+   brew trust --cask bvrtu/tap/bartu    # newer Homebrew asks once for third-party taps
+   brew install --cask bvrtu/tap/bartu
+   ```
+2. Open Bartu and grant **Accessibility** when asked (needed to read
+   notification banners).
 
 Releases are signed with Developer ID and notarized by Apple. Bartu updates
 itself (menu bar icon › Check for Updates…).
@@ -151,6 +160,10 @@ scripts/notch-activity --register --name "My build"     # once; approve in the n
 scripts/notch-activity --id build --title "Building app" --state working --progress 0.4
 scripts/notch-activity --id build --title "Build passed" --state completed
 ```
+
+<p align="center">
+  <img src="docs/images/agents.png" alt="A coding agent working, asking for approval, and done" width="460">
+</p>
 
 Ready-made hooks: `scripts/claude-code-notch-hook` (Claude Code) and
 `scripts/codex-notch-notify` (Codex). Protocol and trust model:
