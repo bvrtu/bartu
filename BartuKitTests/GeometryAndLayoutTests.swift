@@ -70,8 +70,8 @@ struct IslandLayoutTests {
     }
 
     @Test func oneLinePeekIsCompact() {
-        // "Berrak / Sacımı kurutuyordum / 📱 WhatsApp"
-        let result = layout(makeNotification(title: "Berrak", body: "Sacımı kurutuyordum", origin: .iPhoneMirroring))
+        // "Melis / Kahve alıp geliyorum / 📱 WhatsApp"
+        let result = layout(makeNotification(title: "Melis", body: "Kahve alıp geliyorum", origin: .iPhoneMirroring))
         #expect(result.mode == .notificationPeek)
         #expect(result.bodyLineLimit == 1)
         #expect((290...335).contains(result.bodyWidth))
@@ -80,7 +80,7 @@ struct IslandLayoutTests {
 
     @Test func shortContentUsesOnlyTheSpaceItNeeds() {
         let short = layout(makeNotification(title: "Ali", body: "ok"))
-        let longer = layout(makeNotification(title: "Berrak Yılmaz", body: "Sacımı kurutuyordum şimdi geliyorum"))
+        let longer = layout(makeNotification(title: "Melis Aksoy", body: "Kahve alıp geliyorum şimdi geliyorum"))
         #expect(short.bodyWidth < longer.bodyWidth)
         #expect(short.bodyWidth >= IslandMetrics.notificationPeek.minWidth)
     }
@@ -93,7 +93,7 @@ struct IslandLayoutTests {
     }
 
     @Test func longSenderWithShortMessageTruncatesInsteadOfWidening() {
-        let result = layout(makeNotification(title: "Berrak Yılmaz (Üniversite Proje Grubu)", body: "Tamam", origin: .iPhoneMirroring))
+        let result = layout(makeNotification(title: "Melis Aksoy (Üniversite Proje Grubu)", body: "Tamam", origin: .iPhoneMirroring))
         #expect(result.bodyWidth <= IslandMetrics.notificationPeek.oneLineMaxWidth)
         #expect(result.bodyLineLimit == 1)
     }

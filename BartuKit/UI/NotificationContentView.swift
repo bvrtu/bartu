@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Content row inside the island, for any presentation mode.
 ///
-///     [icon]  Berrak                        [iPhone] WhatsApp  2
-///             Sacımı kurutuyordum
+///     [icon]  Melis                        [iPhone] WhatsApp  2
+///             Kahve alıp geliyorum
 ///
 /// Hierarchy: sender → message → source metadata → count. The close control
 /// is an overlay on the icon's corner: invisible until the pointer is on the

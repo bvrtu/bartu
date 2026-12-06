@@ -4,7 +4,7 @@ import Testing
 @testable import BartuKit
 
 private func message(_ body: String, at seconds: TimeInterval) -> CapturedNotification {
-    CapturedNotification(appName: "WhatsApp", bundleIdentifier: nil, title: "Berrak", subtitle: nil, body: body, appIcon: nil,
+    CapturedNotification(appName: "WhatsApp", bundleIdentifier: nil, title: "Melis", subtitle: nil, body: body, appIcon: nil,
                          receivedAt: Date(timeIntervalSinceReferenceDate: seconds), source: .iPhoneMirroring)
 }
 

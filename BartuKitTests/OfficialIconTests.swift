@@ -50,11 +50,11 @@ struct RemoteNotificationStoreTests {
     /// string fields from any object that has title/body keys.
     @Test func extractsDeliveredRecordsFromArchive() throws {
         let data = try NSKeyedArchiver.archivedData(
-            withRootObject: [TestRecord(title: "Berrak", body: "Neredesin?", date: Date(timeIntervalSinceReferenceDate: 100))] as NSArray,
+            withRootObject: [TestRecord(title: "Melis", body: "Neredesin?", date: Date(timeIntervalSinceReferenceDate: 100))] as NSArray,
             requiringSecureCoding: false
         )
         let records = RemoteNotificationStore.deliveredRecords(fromArchiveData: data)
-        #expect(records == [RemoteDeliveredRecord(title: "Berrak", subtitle: nil, body: "Neredesin?", date: Date(timeIntervalSinceReferenceDate: 100))])
+        #expect(records == [RemoteDeliveredRecord(title: "Melis", subtitle: nil, body: "Neredesin?", date: Date(timeIntervalSinceReferenceDate: 100))])
     }
 
     @Test func emptyDeliveredArchiveHasNoRecords() throws {
@@ -91,10 +91,10 @@ struct RemoteIdentityMatcherTests {
     }
 
     @Test func contentMatchIsExact() {
-        let record = RemoteDeliveredRecord(title: "Berrak", subtitle: nil, body: "Neredesin?", date: t0)
+        let record = RemoteDeliveredRecord(title: "Melis", subtitle: nil, body: "Neredesin?", date: t0)
         let match = RemoteIdentityMatcher.match(
             candidates: [candidate(whatsApp, modified: -0.5, records: [record]), candidate(instagram, modified: -0.4)],
-            appName: "WhatsApp", title: "Berrak", body: "Neredesin?", capturedAt: t0
+            appName: "WhatsApp", title: "Melis", body: "Neredesin?", capturedAt: t0
         )
         #expect(match == RemoteIdentityMatch(bundleIdentifier: "net.whatsapp.WhatsApp", confidence: .exact))
     }
@@ -111,7 +111,7 @@ struct RemoteIdentityMatcherTests {
     @Test func timingPlusKnownIdentityIsHigh() {
         let match = RemoteIdentityMatcher.match(
             candidates: [candidate(whatsApp, modified: -1), candidate(instagram, modified: -2), candidate(other, modified: -500)],
-            appName: "WhatsApp", title: "Berrak", body: "x", capturedAt: t0
+            appName: "WhatsApp", title: "Melis", body: "x", capturedAt: t0
         )
         #expect(match == RemoteIdentityMatch(bundleIdentifier: "net.whatsapp.WhatsApp", confidence: .high))
     }
@@ -242,7 +242,7 @@ struct OfficialAppIconServiceTests {
         let service = service(fetcher: fetcher)
         #expect(service.cachedIcon(appName: "WhatsApp") == nil)
 
-        let artwork = await service.officialIcon(appName: "WhatsApp", title: "Berrak", body: "x", capturedAt: Date())
+        let artwork = await service.officialIcon(appName: "WhatsApp", title: "Melis", body: "x", capturedAt: Date())
         #expect(artwork?.bundleIdentifier == "net.whatsapp.WhatsApp")
         #expect(artwork?.source == .appStoreLookup)
 
@@ -250,7 +250,7 @@ struct OfficialAppIconServiceTests {
         let before = fetcher.requests.count
         #expect(service.cachedIcon(appName: "WhatsApp")?.source == .officialCache)
         #expect(fetcher.requests.count == before)
-        #expect(!fetcher.requests.contains { $0.absoluteString.contains("Berrak") }) // never sends content
+        #expect(!fetcher.requests.contains { $0.absoluteString.contains("Melis") }) // never sends content
     }
 
     @Test func offlineWithoutCacheFallsBack() async {
@@ -332,8 +332,8 @@ struct PresentationIconUpgradeTests {
             scheduler: scheduler, animator: ImmediateIslandAnimator(),
             timing: PresentationTiming(openDelay: 0, settleDuration: 0.5, contentOutDuration: 0.1, collapseDuration: 0.4)
         )
-        let visible = makeNotification(app: "WhatsApp", bundle: nil, title: "Berrak").withIcon(NSImage(), source: .knownFallback, remoteBundleIdentifier: nil)
-        let queued = makeNotification(app: "Instagram", bundle: nil, title: "zeynep").withIcon(NSImage(), source: .knownFallback, remoteBundleIdentifier: nil)
+        let visible = makeNotification(app: "WhatsApp", bundle: nil, title: "Melis").withIcon(NSImage(), source: .knownFallback, remoteBundleIdentifier: nil)
+        let queued = makeNotification(app: "Instagram", bundle: nil, title: "mira").withIcon(NSImage(), source: .knownFallback, remoteBundleIdentifier: nil)
         controller.enqueue(visible)
         controller.enqueue(queued)
         scheduler.advance(by: 1)

@@ -386,13 +386,13 @@ struct NotificationSizeTargetTests {
     }
 
     @Test func shortIsNarrowAndLow() {
-        let l = layout("Berrak", "Sacımı kurutuyordum")
+        let l = layout("Melis", "Kahve alıp geliyorum")
         #expect((290...335).contains(l.bodyWidth))
         #expect((60...72).contains(l.heightBelowNotch))
     }
 
     @Test func twoLineStaysInRange() {
-        let l = layout("zeynep.k", "hikayende senden bahsetti: bu hafta sonu kampa gidiyoruz, sen de gelsene, yer var!", app: "Instagram")
+        let l = layout("studio.mira", "hikayende senden bahsetti: bu hafta sonu kampa gidiyoruz, sen de gelsene, yer var!", app: "Instagram")
         #expect(l.bodyLineLimit == 2)
         #expect((340...390).contains(l.bodyWidth))
         #expect((74...86).contains(l.heightBelowNotch))
@@ -405,8 +405,8 @@ struct NotificationSizeTargetTests {
     }
 
     @Test func badgeDoesNotWidenMuch() {
-        let single = layout("Berk", "Tamam, 8'de oradayım")
-        let grouped = layout("Berk", "Tamam, 8'de oradayım", count: 4)
+        let single = layout("Kaan", "Tamam, 8'de oradayım")
+        let grouped = layout("Kaan", "Tamam, 8'de oradayım", count: 4)
         #expect(grouped.bodyWidth - single.bodyWidth <= 24)
     }
 
@@ -417,18 +417,18 @@ struct NotificationSizeTargetTests {
             return IslandLayoutCalculator.expansionRevealsMore(
                 NotificationDisplayModel(notification: notification), geometry: macBookGeometry, widthPreference: .automatic)
         }
-        #expect(!reveals("Berrak", nil, "Sacımı kurutuyordum"))
-        #expect(reveals("Berrak", nil, String(repeating: "uzun bir mesaj ", count: 12)))
-        #expect(reveals("Berrak Yılmaz (Üniversite Proje Grubu) ve diğerleri", nil, "Tamam"))
+        #expect(!reveals("Melis", nil, "Kahve alıp geliyorum"))
+        #expect(reveals("Melis", nil, String(repeating: "uzun bir mesaj ", count: 12)))
+        #expect(reveals("Melis Aksoy (Üniversite Proje Grubu) ve diğerleri", nil, "Tamam"))
     }
 
     @Test func accessibilitySummaryHasSourceSenderBody() {
-        var notification = CapturedNotification(appName: "Instagram", bundleIdentifier: nil, title: "zeynep.k", subtitle: nil,
+        var notification = CapturedNotification(appName: "Instagram", bundleIdentifier: nil, title: "studio.mira", subtitle: nil,
                                                 body: "gönderini beğendi.", appIcon: nil, source: .iPhoneMirroring)
         notification.coalescedCount = 3
         let label = NotificationContentView.accessibilityLabel(NotificationDisplayModel(notification: notification))
         #expect(label.contains("Instagram"))
-        #expect(label.contains("zeynep.k"))
+        #expect(label.contains("studio.mira"))
         #expect(label.contains("gönderini beğendi."))
         #expect(label.contains("3 notifications"))
     }

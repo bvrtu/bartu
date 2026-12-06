@@ -56,8 +56,8 @@ struct NotificationParserTests {
     }
 
     @Test func bodyWithCommasDoesNotLeakIntoAppName() {
-        let banner = AX.group(subrole: "AXNotificationCenterBanner", description: "Telegram, Berk, Merhaba, akşam geliyor musun?", [
-            AX.text("Berk"),
+        let banner = AX.group(subrole: "AXNotificationCenterBanner", description: "Telegram, Kaan, Merhaba, akşam geliyor musun?", [
+            AX.text("Kaan"),
             AX.text("Merhaba, akşam geliyor musun?"),
         ])
         let parsed = try! #require(parser.parse(AX.app([AX.window([banner])])).banners.first)
@@ -113,10 +113,10 @@ struct NotificationParserTests {
     @Test func stackYieldsEachBannerOnce() {
         let stack = AX.group(subrole: "AXNotificationCenterBannerStack", [
             AX.group(subrole: "AXNotificationCenterBanner", description: "WhatsApp, Ayşe, Neredesin?", [AX.text("Ayşe"), AX.text("Neredesin?")]),
-            AX.group(subrole: "AXNotificationCenterBanner", description: "Telegram, Berk, Selam", [AX.text("Berk"), AX.text("Selam")]),
+            AX.group(subrole: "AXNotificationCenterBanner", description: "Telegram, Kaan, Selam", [AX.text("Kaan"), AX.text("Selam")]),
         ])
         let result = parser.parse(AX.app([AX.window([stack])]))
-        #expect(result.banners.map(\.title) == ["Ayşe", "Berk"])
+        #expect(result.banners.map(\.title) == ["Ayşe", "Kaan"])
         #expect(result.banners.map(\.appName) == ["WhatsApp", "Telegram"])
     }
 
@@ -150,9 +150,9 @@ struct NotificationParserTests {
     // MARK: Origin
 
     @Test func iPhoneEvidenceFromBadge() {
-        let banner = AX.group(subrole: "AXNotificationCenterBanner", description: "Instagram, zeynep.k, gönderini beğendi.", [
+        let banner = AX.group(subrole: "AXNotificationCenterBanner", description: "Instagram, studio.mira, gönderini beğendi.", [
             AX.image(description: "iPhone"),
-            AX.text("zeynep.k"),
+            AX.text("studio.mira"),
             AX.text("gönderini beğendi."),
         ])
         let parsed = try! #require(parser.parse(AX.app([AX.window([banner])])).banners.first)
@@ -228,10 +228,10 @@ struct NotificationParserTests {
     @Test func structuralFallbackSplitsLists() {
         let list = AX.group(frame: CGRect(x: 1130, y: 40, width: 360, height: 160), [
             AX.group(frame: CGRect(x: 1130, y: 40, width: 360, height: 70), [AX.text("Ayşe"), AX.text("Neredesin?")]),
-            AX.group(frame: CGRect(x: 1130, y: 120, width: 360, height: 70), [AX.text("Berk"), AX.text("Selam")]),
+            AX.group(frame: CGRect(x: 1130, y: 120, width: 360, height: 70), [AX.text("Kaan"), AX.text("Selam")]),
         ])
         let result = parser.parse(AX.app([AX.window([list])]))
-        #expect(result.banners.map(\.title) == ["Ayşe", "Berk"])
+        #expect(result.banners.map(\.title) == ["Ayşe", "Kaan"])
     }
 
     // MARK: Fixtures round-trip

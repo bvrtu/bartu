@@ -38,11 +38,11 @@ struct BannerLabelCatalogTests {
     }
 
     @Test func labelTextNodeIsNotContent() {
-        let banner = AX.group(subrole: "AXNotificationCenterBanner", description: "WhatsApp, Berrak, Selam", [
-            AX.text("TIME SENSITIVE"), AX.text("Berrak"), AX.text("Selam"),
+        let banner = AX.group(subrole: "AXNotificationCenterBanner", description: "WhatsApp, Melis, Selam", [
+            AX.text("TIME SENSITIVE"), AX.text("Melis"), AX.text("Selam"),
         ])
         let parsed = NotificationParser().parse(AX.app([AX.window([banner])])).banners.first
-        #expect(parsed?.title == "Berrak")
+        #expect(parsed?.title == "Melis")
         #expect(parsed?.body == "Selam")
     }
 }

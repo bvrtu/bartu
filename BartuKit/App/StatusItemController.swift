@@ -94,8 +94,8 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         let submenu = NSMenu()
         submenu.autoenablesItems = false
         let fixtures: [(String, NotificationFixture)] = [
-            ("WhatsApp — Berrak (iPhone, ×2)", .whatsApp),
-            ("Telegram — Berk", .telegram),
+            ("WhatsApp — Melis (iPhone, ×2)", .whatsApp),
+            ("Telegram — Kaan", .telegram),
             ("Mail — Apple (subject)", .mail),
             ("Unknown app (fallback icon)", .genericFallback),
             ("Messages — long text", .messagesLong),

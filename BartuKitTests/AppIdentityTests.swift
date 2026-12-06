@@ -97,9 +97,9 @@ struct AppIdentityTests {
     }
 
     @Test func messagingShowsSenderAndMessage() {
-        let model = NotificationDisplayModel(notification: makeNotification(title: "Berrak", body: "Yanlış anladıysan özür dileriiim", origin: .iPhoneMirroring))
+        let model = NotificationDisplayModel(notification: makeNotification(title: "Melis", body: "Yarın görüşürüz, unutma!!", origin: .iPhoneMirroring))
         #expect(model.style == .standard)
-        #expect(model.primary == "Berrak")
+        #expect(model.primary == "Melis")
         #expect(model.caption == "WhatsApp")
         #expect(model.showsIPhoneGlyph)
     }
