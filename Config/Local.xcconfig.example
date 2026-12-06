@@ -1,0 +1,10 @@
+// Copy to Config/Local.xcconfig (git-ignored) to sign with your own team.
+// Find your team id in Xcode › Settings › Accounts, or in
+// `security find-identity -v -p codesigning` ("Apple Development: … (TEAMID)").
+
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = YOURTEAMID
+
+// Paid team with WeatherKit enabled for your App ID (docs/WEATHERKIT_SETUP.md):
+// BARTU_ENTITLEMENTS = Bartu/Bartu-WeatherKit.entitlements

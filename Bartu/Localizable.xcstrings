@@ -1,0 +1,1030 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ has a new application identity. macOS may ask you to grant permissions again." : {
+
+    },
+    "%@ is still running." : {
+
+    },
+    "%@ legal attribution and data sources" : {
+
+    },
+    "%@ shows your Mac's notifications in the notch." : {
+
+    },
+    "%@ — Accessibility access needed" : {
+
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@%3$@"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld items" : {
+
+    },
+    "%lld messages" : {
+
+    },
+    "%lld notifications" : {
+
+    },
+    "%lld selected" : {
+
+    },
+    "%lld%%" : {
+
+    },
+    "%lld°" : {
+
+    },
+    "99+" : {
+
+    },
+    "A permission this section uses isn't granted" : {
+
+    },
+    "Access denied — Open Privacy Settings" : {
+
+    },
+    "Access granted — you're all set." : {
+
+    },
+    "Accessibility" : {
+
+    },
+    "Accessibility: Granted" : {
+
+    },
+    "Accessibility: Not Granted — Set Up…" : {
+
+    },
+    "Acknowledgements" : {
+
+    },
+    "Active source" : {
+
+    },
+    "Add App…" : {
+
+    },
+    "Add a background and padding when copying or saving" : {
+
+    },
+    "Add to Shelf" : {
+
+    },
+    "Agents & Activity API" : {
+
+    },
+    "Allow Accessibility Access" : {
+
+    },
+    "Allow control in System Settings" : {
+
+    },
+    "Allows the app to read macOS's local iPhone notification app catalog so mirrored notifications can be matched to their exact iOS application and official icon. Notification content is not uploaded." : {
+
+    },
+    "Analyses what your Mac is playing, in memory, to move the bars. macOS asks for System Audio Recording the first time. Nothing is recorded, stored or sent." : {
+
+    },
+    "Animation intensity" : {
+
+    },
+    "Annotate…" : {
+
+    },
+    "App" : {
+
+    },
+    "App name" : {
+
+    },
+    "Apple Weather" : {
+
+    },
+    "Approve %@ in Login Items to finish." : {
+
+    },
+    "Apps appear here after they post their first notification. All apps are enabled by default." : {
+
+    },
+    "Armed…" : {
+
+    },
+    "Artwork appearance" : {
+
+    },
+    "Automatic" : {
+
+    },
+    "BSD-3-Clause · © 2025 Jonas van den Berg and contributors" : {
+
+    },
+    "Background" : {
+
+    },
+    "Banner-owner discovery" : {
+
+    },
+    "Boards" : {
+
+    },
+    "Body" : {
+
+    },
+    "Build" : {
+
+    },
+    "Bundle ID" : {
+
+    },
+    "Burst" : {
+
+    },
+    "CPU %@, memory %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CPU %1$@, memory %2$@"
+          }
+        }
+      }
+    },
+    "CPU and memory beside the notch" : {
+
+    },
+    "Cached icons" : {
+
+    },
+    "Calendar & Reminders" : {
+
+    },
+    "Calendar access is off for %@." : {
+
+    },
+    "Camera and microphone in use" : {
+
+    },
+    "Camera mirror" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Capture" : {
+
+    },
+    "Capture Area to Shelf" : {
+
+    },
+    "Capture Window to Shelf" : {
+
+    },
+    "Captured" : {
+
+    },
+    "Change…" : {
+
+    },
+    "Charging and battery" : {
+
+    },
+    "Choose Custom Icon…" : {
+
+    },
+    "City" : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear Clipboard History" : {
+
+    },
+    "Clear Icon Cache" : {
+
+    },
+    "Click anywhere…" : {
+
+    },
+    "Click to open Home" : {
+
+    },
+    "Clipboard history" : {
+
+    },
+    "Clipboard history, the shelf and remembered apps are kept." : {
+
+    },
+    "Color picker" : {
+
+    },
+    "Completed" : {
+
+    },
+    "Confirmed banner owner" : {
+
+    },
+    "Connect Calendar & Reminders" : {
+
+    },
+    "Connect Calendar & Reminders…" : {
+
+    },
+    "Connected" : {
+
+    },
+    "Control-click an app to forget it." : {
+
+    },
+    "Controls" : {
+
+    },
+    "Convert" : {
+
+    },
+    "Copied from %@" : {
+
+    },
+    "Copied text, links, images and files appear here." : {
+
+    },
+    "Copy" : {
+
+    },
+    "Copy %@" : {
+
+    },
+    "Copy %lld Together" : {
+
+    },
+    "Copy Image" : {
+
+    },
+    "Copy Path" : {
+
+    },
+    "Copy Paths" : {
+
+    },
+    "Copy Text" : {
+
+    },
+    "Copy Text from Screen (⌃⌥⌘O)" : {
+
+    },
+    "Copy Together" : {
+
+    },
+    "Copy the image (⌘C)" : {
+
+    },
+    "DEVELOPMENT ONLY — not in release builds. Lyrics come from LRCLIB (lrclib.net). For each new track its title, artist, album and duration are sent there — nothing else. Results are kept in memory only." : {
+
+    },
+    "Debug Build" : {
+
+    },
+    "Debug Tools…" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Density" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Dismiss notification" : {
+
+    },
+    "Display and keyboard brightness" : {
+
+    },
+    "Display duration" : {
+
+    },
+    "Done" : {
+
+    },
+    "Drop files here to keep them handy" : {
+
+    },
+    "Dump Now" : {
+
+    },
+    "Dump in 5 s" : {
+
+    },
+    "Dump on Next Notification" : {
+
+    },
+    "Dumping in 5 s…" : {
+
+    },
+    "Encrypt saved history" : {
+
+    },
+    "Enhanced iPhone App Identification" : {
+
+    },
+    "Expand notification on hover" : {
+
+    },
+    "Experimental" : {
+
+    },
+    "Feel & Home" : {
+
+    },
+    "File in Board" : {
+
+    },
+    "File shelf" : {
+
+    },
+    "Files" : {
+
+    },
+    "Find the official icon for “%@”" : {
+
+    },
+    "Floating pill" : {
+
+    },
+    "Focus" : {
+
+    },
+    "Forget" : {
+
+    },
+    "Forget %@" : {
+
+    },
+    "Forget All Apps" : {
+
+    },
+    "Forget Confirmed Banner Owner" : {
+
+    },
+    "From iPhone" : {
+
+    },
+    "Full Disk Access Required" : {
+
+    },
+    "Geometry" : {
+
+    },
+    "Global shortcut: ⌃⌥⌘N fires the next test notification." : {
+
+    },
+    "H %lld°  L %lld°" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "H %1$lld°  L %2$lld°"
+          }
+        }
+      }
+    },
+    "Haptic feedback" : {
+
+    },
+    "Headphones and speakers (Bluetooth)" : {
+
+    },
+    "Hide everything while the screen is locked" : {
+
+    },
+    "Hide native notification banner" : {
+
+    },
+    "Home shows up to four of these, in this order, and only when they have something to say." : {
+
+    },
+    "Hover over music to show the track" : {
+
+    },
+    "Icon source" : {
+
+    },
+    "Ignored apps" : {
+
+    },
+    "Images" : {
+
+    },
+    "Interaction feel" : {
+
+    },
+    "Island" : {
+
+    },
+    "Island width" : {
+
+    },
+    "Its token stops working at once; it has to register again" : {
+
+    },
+    "Keep files on the shelf" : {
+
+    },
+    "Keep history after quitting" : {
+
+    },
+    "Keep up to" : {
+
+    },
+    "Last captured notification" : {
+
+    },
+    "Last event" : {
+
+    },
+    "Last scan" : {
+
+    },
+    "Launch at Login" : {
+
+    },
+    "Legal" : {
+
+    },
+    "Let apps and agents show activities" : {
+
+    },
+    "License" : {
+
+    },
+    "Long" : {
+
+    },
+    "Look" : {
+
+    },
+    "Lyrics" : {
+
+    },
+    "Lyrics from %@" : {
+
+    },
+    "Mail" : {
+
+    },
+    "Media from any app" : {
+
+    },
+    "Move %@ down" : {
+
+    },
+    "Move %@ up" : {
+
+    },
+    "Name" : {
+
+    },
+    "Needs permission" : {
+
+    },
+    "New Board" : {
+
+    },
+    "No boards yet" : {
+
+    },
+    "No events today" : {
+
+    },
+    "No iPhone notification catalog on this Mac (%@)." : {
+
+    },
+    "No matches" : {
+
+    },
+    "No reminders due today" : {
+
+    },
+    "No results." : {
+
+    },
+    "None" : {
+
+    },
+    "None yet" : {
+
+    },
+    "Not Now" : {
+
+    },
+    "Not completed" : {
+
+    },
+    "Notch" : {
+
+    },
+    "Notch hover sensitivity" : {
+
+    },
+    "Notification Center AX tree" : {
+
+    },
+    "Notifications in the notch need Accessibility access, to read the banners macOS displays." : {
+
+    },
+    "Now" : {
+
+    },
+    "Now Playing" : {
+
+    },
+    "Now Playing, %@" : {
+
+    },
+    "Observed processes (%lld)" : {
+
+    },
+    "Observer events" : {
+
+    },
+    "Observer registrations" : {
+
+    },
+    "Off" : {
+
+    },
+    "Official app icons" : {
+
+    },
+    "Official app icons from the App Store" : {
+
+    },
+    "On displays without a notch" : {
+
+    },
+    "Only the settings in this section go back to their defaults." : {
+
+    },
+    "Open" : {
+
+    },
+    "Open %@" : {
+
+    },
+    "Open Home after resting on the notch" : {
+
+    },
+    "Open Login Items" : {
+
+    },
+    "Open Privacy Settings" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Open System Settings" : {
+
+    },
+    "Open With" : {
+
+    },
+    "Open link to %@" : {
+
+    },
+    "Open with a shortcut" : {
+
+    },
+    "Opens %@" : {
+
+    },
+    "Open…" : {
+
+    },
+    "Origin" : {
+
+    },
+    "Output" : {
+
+    },
+    "Padding" : {
+
+    },
+    "Paste" : {
+
+    },
+    "Paste dictated text into the frontmost app" : {
+
+    },
+    "Pastes into the frontmost app" : {
+
+    },
+    "Performs this action on the macOS notification" : {
+
+    },
+    "Pick a Color" : {
+
+    },
+    "Pick a duration, or start a stopwatch or a 25-minute focus session." : {
+
+    },
+    "Pick the app that sends these notifications. Only the search text goes to Apple's App Store — never notification content. Your choice is remembered on this Mac." : {
+
+    },
+    "Picks any pixel on screen with the system loupe and copies it as HEX (click a format to copy RGB or HSL)." : {
+
+    },
+    "Pin" : {
+
+    },
+    "Playback position" : {
+
+    },
+    "Post Real System Notification" : {
+
+    },
+    "Presentation" : {
+
+    },
+    "Preview" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Private mode (pause recording)" : {
+
+    },
+    "Private mode — new copies aren't recorded" : {
+
+    },
+    "Probe Remote Store" : {
+
+    },
+    "Quick Look" : {
+
+    },
+    "Quit %@" : {
+
+    },
+    "React when the pointer approaches the notch" : {
+
+    },
+    "Reading the catalog: %lld iPhone apps" : {
+
+    },
+    "Recognize text in the image on this Mac and copy it" : {
+
+    },
+    "Redo" : {
+
+    },
+    "Remote notification store" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove from Board" : {
+
+    },
+    "Remove from Shelf" : {
+
+    },
+    "Remove items" : {
+
+    },
+    "Replace the macOS volume indicator" : {
+
+    },
+    "Request Access" : {
+
+    },
+    "Required" : {
+
+    },
+    "Reset" : {
+
+    },
+    "Reset %@ settings?" : {
+
+    },
+    "Reset %@ to Defaults…" : {
+
+    },
+    "Reset All" : {
+
+    },
+    "Reset All Settings…" : {
+
+    },
+    "Reset every setting?" : {
+
+    },
+    "Resolve…" : {
+
+    },
+    "Resume" : {
+
+    },
+    "Reveal Cache" : {
+
+    },
+    "Reveal Dumps" : {
+
+    },
+    "Revoke" : {
+
+    },
+    "Same-Sender Burst" : {
+
+    },
+    "Save to Shelf" : {
+
+    },
+    "Scan Now" : {
+
+    },
+    "Scans (poll-triggered)" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search clipboard history" : {
+
+    },
+    "Settings…" : {
+
+    },
+    "Share…" : {
+
+    },
+    "Shortcut %@" : {
+
+    },
+    "Show Test Notification" : {
+
+    },
+    "Show a card when the track changes" : {
+
+    },
+    "Show geometry overlay" : {
+
+    },
+    "Show in Finder" : {
+
+    },
+    "Show in notch" : {
+
+    },
+    "Show notifications in notch" : {
+
+    },
+    "Show page titles for links" : {
+
+    },
+    "Show temperature beside the notch" : {
+
+    },
+    "Show the island on" : {
+
+    },
+    "Show today's events and reminders here. macOS will ask for access." : {
+
+    },
+    "Simulation" : {
+
+    },
+    "Skip back / forward 10 seconds buttons" : {
+
+    },
+    "Socket" : {
+
+    },
+    "Start %@ timer" : {
+
+    },
+    "Start Dictation (⌃⌥⌘D)" : {
+
+    },
+    "Start Mirror" : {
+
+    },
+    "Start timers, a stopwatch or 25-minute focus sessions from the Timers tab (menu bar › Open Timers). A finished timer plays a sound and shows briefly." : {
+
+    },
+    "State" : {
+
+    },
+    "Stats & Tools" : {
+
+    },
+    "Stats are measured only while the Stats tab is open (every second) or while this option is on (every 3 seconds). Nothing is sampled otherwise." : {
+
+    },
+    "Status" : {
+
+    },
+    "Stop" : {
+
+    },
+    "Stop Dictation (⌃⌥⌘D)" : {
+
+    },
+    "Storage" : {
+
+    },
+    "Style" : {
+
+    },
+    "Subtitle" : {
+
+    },
+    "Swipe left / right on music" : {
+
+    },
+    "Synced lyrics (development build)" : {
+
+    },
+    "System integrations" : {
+
+    },
+    "Telegram" : {
+
+    },
+    "Text" : {
+
+    },
+    "The mirror asks for camera access the first time you start it, runs only while the Tools tab is open, and stops the moment you leave it, close the island or the Mac sleeps. Nothing is recorded." : {
+
+    },
+    "The notch reacts as the pointer approaches from below — before the top edge, so a full-screen app's hidden menu bar stays hidden. It grows slightly, shows a small glance after a moment, and opens Home on click, swipe down or a longer rest. The area below the notch never blocks clicks." : {
+
+    },
+    "The visualizer couldn't start. Allow %@ under System Settings › Privacy & Security › Screen & System Audio Recording (System Audio Recording Only)." : {
+
+    },
+    "This build doesn't check for updates." : {
+
+    },
+    "Timers beside the notch" : {
+
+    },
+    "Title" : {
+
+    },
+    "Today & Timers" : {
+
+    },
+    "Today's events, all-day items and due reminders appear in the Today tab; a short heads-up shows 10 minutes before an event and when it starts. Read on this Mac only." : {
+
+    },
+    "Toggles completion" : {
+
+    },
+    "Tool" : {
+
+    },
+    "Tools such as Claude Code or Codex can post their status (working, waiting, done, failed, needs approval) through a local socket, e.g. with scripts/notch-activity from their hooks. A tool registers once — the notch asks you to allow it — and then signs every request with its own secret token. Only text is accepted, nothing is executed, and these activities never cover notifications." : {
+
+    },
+    "Translate Selection (⌃⌥⌘T)" : {
+
+    },
+    "Translate, dictate, text from screen" : {
+
+    },
+    "Translation uses Apple's on-device languages (System Settings › General › Language & Region › Translation Languages) and reads only the selected text. Dictation is on-device and runs only while \"Listening\" shows. Screenshots and text recognition use the system's selection tool; macOS asks for screen-recording access the first time." : {
+
+    },
+    "Two-finger swipes on the island" : {
+
+    },
+    "Type to search" : {
+
+    },
+    "Unavailable on this Mac: macOS protects the Focus state from other apps. %@ doesn't ask for Full Disk Access to get around that." : {
+
+    },
+    "Undo" : {
+
+    },
+    "Unpin" : {
+
+    },
+    "Updated %@" : {
+
+    },
+    "Updates" : {
+
+    },
+    "Use This App" : {
+
+    },
+    "Version" : {
+
+    },
+    "Visualizer" : {
+
+    },
+    "Volume" : {
+
+    },
+    "Volume & Brightness" : {
+
+    },
+    "Waiting for access… Turn on %@ in System Settings › Privacy & Security › Accessibility." : {
+
+    },
+    "Weather" : {
+
+    },
+    "Weather comes from Apple Weather. Only the city you choose — rounded to about 1 km — is sent to Apple, at most every 30 minutes and only while weather is on; city search uses Apple Maps. No location permission is used." : {
+
+    },
+    "What's recorded" : {
+
+    },
+    "WhatsApp" : {
+
+    },
+    "Your settings, clipboard history, boards and app icons came over from %@. Turn on Launch at Login again in Settings › General if you use it." : {
+
+    },
+    "iPhone" : {
+
+    },
+    "iPhone apps" : {
+
+    },
+    "macOS protects this catalog. Add %@ under Privacy & Security › Full Disk Access; the app only reads the catalog, never writes to it. Notifications work without it." : {
+
+    },
+    "mediaremote-adapter" : {
+
+    },
+    "now" : {
+
+    }
+  },
+  "version" : "1.0"
+}

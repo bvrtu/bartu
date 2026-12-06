@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  Intentionally minimal.
+  - No App Sandbox: a sandboxed app cannot become a trusted Accessibility
+    client of other processes, which is the whole point of this app.
+  - Only the entitlements below. Network needs no entitlement outside the
+    sandbox; what the app contacts is listed in README.md › Privacy.
+    Screen recording (screenshots) and System Audio Recording (optional
+    visualizer) are TCC prompts that need no entitlement.
+  - Apple Events: only so the Now Playing controls can drive Spotify /
+    Music when the user clicks them (macOS asks first; hardened runtime
+    requires this entitlement for the prompt to appear at all).
+  - Calendars: Today view (events + reminders), only after the user
+    connects it; hardened runtime needs this for the EventKit prompt.
+  - Camera: the quick mirror in Tools, only while it is open (hardened
+    runtime needs this for the camera prompt).
+  - Audio input: on-device dictation, only while it is listening; also
+    covers the optional visualizer's system-audio tap under hardened runtime.
+  - No WeatherKit here: it is a restricted entitlement (paid team +
+    provisioning profile) and an ad-hoc build carrying it would not launch.
+    Bartu-WeatherKit.entitlements adds it (Config/Local.xcconfig).
+  Hardened Runtime is enabled in the build settings (required for notarized
+  Developer ID export); it does not restrict the Accessibility API.
+-->
+<dict>
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<key>com.apple.security.personal-information.calendars</key>
+	<true/>
+	<key>com.apple.security.device.camera</key>
+	<true/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,19 @@
+#!/bin/zsh
+# Codex `notify` program → Bartu activity (see docs/AGENT_ACTIVITY.md).
+# Codex calls it with one JSON argument, e.g.
+#   {"type":"agent-turn-complete","turn-id":"…","last-assistant-message":"…"}
+DIR="${0:A:h}"
+export NOTCH_INTEGRATION="Codex" NOTCH_ACTIVITY_NONBLOCKING=1
+payload="${1:-{\}}"
+field() { print -r -- "$payload" | plutil -extract "$1" raw -o - - 2>/dev/null }
+type="$(field type)"
+message="$(field last-assistant-message)"
+case "$type" in
+  agent-turn-complete)
+    "$DIR/notch-activity" --id "codex" --source "Codex" --icon "terminal" \
+      --title "${${message:-Turn complete}:0:80}" --subtitle "${PWD:t}" --state completed ;;
+  *)
+    "$DIR/notch-activity" --id "codex" --source "Codex" --icon "terminal" \
+      --title "Codex needs attention" --subtitle "${type:-event}" --state waiting ;;
+esac 2>/dev/null
+exit 0

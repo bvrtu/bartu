@@ -1,0 +1,28 @@
+#!/bin/zsh
+# Claude Code hook → Bartu activity (see docs/AGENT_ACTIVITY.md).
+#
+#   claude-code-notch-hook working    # UserPromptSubmit
+#   claude-code-notch-hook attention  # Notification (permission / waiting)
+#   claude-code-notch-hook done       # Stop
+#
+# Reads the hook's JSON from stdin (session_id, cwd, message). Never fails
+# the hook: errors are ignored so Claude Code keeps working without the app.
+DIR="${0:A:h}"
+export NOTCH_INTEGRATION="Claude Code" NOTCH_ACTIVITY_NONBLOCKING=1
+input="$(cat)"
+field() { print -r -- "$input" | plutil -extract "$1" raw -o - - 2>/dev/null }
+session="$(field session_id)"; session="${session:0:12}"
+project="$(field cwd)"; project="${project:t}"
+message="$(field message)"
+id="claude-${session:-default}"
+common=(--id "$id" --source "Claude Code" --icon "sparkles" --subtitle "${project:-Claude Code}")
+[[ -n "${TERM_PROGRAM:-}" && "$TERM_PROGRAM" == "Apple_Terminal" ]] && common+=(--app com.apple.Terminal)
+[[ "${TERM_PROGRAM:-}" == "iTerm.app" ]] && common+=(--app com.googlecode.iterm2)
+[[ "${TERM_PROGRAM:-}" == "vscode" ]] && common+=(--app com.microsoft.VSCode)
+
+case "${1:-}" in
+  working)   "$DIR/notch-activity" "${common[@]}" --title "Working" --state working ;;
+  attention) "$DIR/notch-activity" "${common[@]}" --title "${message:-Claude needs your input}" --state needsAction ;;
+  done)      "$DIR/notch-activity" "${common[@]}" --title "Done" --state completed ;;
+esac 2>/dev/null
+exit 0

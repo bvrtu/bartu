@@ -1,0 +1,160 @@
+#!/bin/zsh
+# Posts an activity to Bartu's local activity API (protocol 2).
+#
+#   notch-activity --id build --title "Building app" --state working [options]
+#   notch-activity --id build --end
+#   notch-activity --register [--name NAME]   # one-time; approve in the notch
+#   notch-activity --rotate                   # replace this integration's token
+#   notch-activity --forget                   # delete the stored token
+#
+# Options:
+#   --id ID            stable id for this activity (updates replace it)
+#   --title TEXT       main line (required unless --end)
+#   --subtitle TEXT    second line
+#   --source NAME      shown as the sender (e.g. "Claude Code")
+#   --state STATE      working | waiting | completed | failed | needsAction
+#   --progress 0..1    progress bar
+#   --priority P       low | normal | high (without --state)
+#   --duration SEC     auto-dismiss after SEC seconds
+#   --icon SYMBOL      SF Symbol name (default "sparkles")
+#   --app BUNDLE_ID    adds an "Open" button for this app
+#   --action ID:TITLE  adds a button (up to 3); with --wait, prints the clicked id
+#   --wait SEC         wait up to SEC seconds for a button click
+#   --end              remove the activity
+#   --name NAME        integration name (default: $NOTCH_INTEGRATION or "notch-activity")
+#
+# NOTCH_ACTIVITY_NONBLOCKING=1: never wait for approval (hooks); an
+# unregistered integration registers in the background and skips the event.
+#
+# Security: the first use registers this integration — the notch asks you to
+# allow it — and stores its secret token in your login Keychain (service
+# "Bartu Activity"). Every request carries that token. See
+# docs/INTEGRATION_SECURITY.md.
+#
+# Migration from NotchNotifications (the product's earlier name): a token
+# stored under "NotchNotifications Activity" is used and re-saved under
+# "Bartu Activity" once (the old item is kept); the old socket path is
+# used only if Bartu's doesn't exist yet. See docs/BARTU_REBRAND_MIGRATION.md.
+set -eu
+SOCKET="${NOTCH_ACTIVITY_SOCKET:-$HOME/Library/Application Support/Bartu/activity.sock}"
+LEGACY_SOCKET="$HOME/Library/Application Support/NotchNotifications/activity.sock"
+[[ -z "${NOTCH_ACTIVITY_SOCKET:-}" && ! -S "$SOCKET" && -S "$LEGACY_SOCKET" ]] && SOCKET="$LEGACY_SOCKET"
+SERVICE="Bartu Activity"
+LEGACY_SERVICE="NotchNotifications Activity"
+PROTO='"protocolVersion":"2.0","schemaVersion":1'
+name="${NOTCH_INTEGRATION:-notch-activity}"
+
+json_escape() {
+  local s="$1"
+  s="${s//\\/\\\\}"; s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"; s="${s//$'\r'/}"; s="${s//$'\t'/ }"
+  print -rn -- "$s"
+}
+
+credential() {
+  local value
+  value="$(security find-generic-password -s "$SERVICE" -a "$name" -w 2>/dev/null || true)"
+  if [[ -z "$value" ]]; then
+    value="$(security find-generic-password -s "$LEGACY_SERVICE" -a "$name" -w 2>/dev/null || true)"
+    [[ -n "$value" ]] && store_credential "$value"   # migrate once; the old item stays
+  fi
+  print -rn -- "$value"
+}
+store_credential() {
+  # -U updates an existing item. The value is "integration:token".
+  security add-generic-password -U -s "$SERVICE" -a "$name" -l "Bartu integration ($name)" -w "$1" >/dev/null
+}
+forget_credential() { security delete-generic-password -s "$SERVICE" -a "$name" >/dev/null 2>&1 || true }
+reply_field() { print -r -- "$2" | sed -nE "s/.*\"$1\":\"([^\"]*)\".*/\\1/p" }
+
+# Sends $1; returns the first reply line containing $3 or $4 (waits up to $2 s).
+exchange() {
+  local payload="$1" seconds="$2" want="$3" other="${4:-\"ok\":false}" line=""
+  coproc nc -U "$SOCKET"
+  print -p -- "$payload"
+  while read -p -t "$seconds" -r line; do
+    [[ "$line" == *"$want"* || "$line" == *"$other"* ]] && break
+    line=""
+  done
+  kill $! 2>/dev/null || true
+  print -r -- "$line"
+}
+
+register() {
+  print -u2 "notch-activity: approve “$name” in the notch (waiting up to 2 minutes)…"
+  local line
+  line="$(exchange "{$PROTO,\"type\":\"register\",\"name\":\"$(json_escape "$name")\"}" 120 '"registered"')"
+  local id="$(reply_field integration "$line")" token="$(reply_field token "$line")"
+  [[ -n "$id" && -n "$token" ]] || { print -u2 "notch-activity: not registered (${line:-no answer})"; exit 1 }
+  store_credential "$id:$token"
+  print -u2 "notch-activity: registered as $id"
+}
+
+typeset -a fields actions
+wait_seconds=0
+mode=post
+while (( $# > 0 )); do
+  case "$1" in
+    --id|--title|--subtitle|--source|--state|--priority|--icon|--app)
+      fields+=("\"${1#--}\":\"$(json_escape "$2")\""); shift 2 ;;
+    --progress|--duration)
+      [[ "$2" == <->(|.<->) || "$2" == .<-> ]] || { print -u2 "notch-activity: $1 needs a number"; exit 2 }
+      fields+=("\"${1#--}\":$2"); shift 2 ;;
+    --action)
+      actions+=("{\"id\":\"$(json_escape "${2%%:*}")\",\"title\":\"$(json_escape "${2#*:}")\"}"); shift 2 ;;
+    --wait) wait_seconds="$2"; shift 2 ;;
+    --end) fields+=("\"end\":true"); shift ;;
+    --name) name="$2"; shift 2 ;;
+    --register) mode=register; shift ;;
+    --rotate) mode=rotate; shift ;;
+    --forget) mode=forget; shift ;;
+    -h|--help) sed -n '2,31p' "$0"; exit 0 ;;
+    *) print -u2 "notch-activity: unknown option $1"; exit 2 ;;
+  esac
+done
+
+[[ "$mode" == forget ]] && { forget_credential; exit 0 }
+[[ -S "$SOCKET" ]] || { print -u2 "notch-activity: Bartu isn't running (no socket at $SOCKET)"; exit 1 }
+[[ "$mode" == register ]] && { register; exit 0 }
+
+stored="$(credential)"
+if [[ -z "$stored" ]]; then
+  if [[ -n "${NOTCH_ACTIVITY_NONBLOCKING:-}" ]]; then
+    # Hooks must never stall the agent: register in the background (the
+    # notch asks once) and skip this event.
+    ( "$0" --register --name "$name" >/dev/null 2>&1 & ) ; exit 0
+  fi
+  register; stored="$(credential)"
+fi
+integration="${stored%%:*}"; token="${stored#*:}"
+auth="\"integration\":\"$integration\",\"token\":\"$token\""
+
+if [[ "$mode" == rotate ]]; then
+  line="$(exchange "{$PROTO,\"type\":\"rotate\",$auth}" 10 '"rotated"')"
+  new="$(reply_field token "$line")"
+  [[ -n "$new" ]] || { print -u2 "notch-activity: rotation failed (${line:-no answer})"; exit 1 }
+  store_credential "$integration:$new"
+  exit 0
+fi
+
+(( ${#actions} )) && fields+=("\"actions\":[${(j:,:)actions}]")
+payload="{$PROTO,$auth,${(j:,:)fields}}"
+
+handle_error() {
+  case "$1" in
+    *revoked*|*unknown_integration*|*identity_mismatch*)
+      forget_credential
+      print -u2 "notch-activity: this integration isn't valid any more; run again to register" ;;
+    *'"ok":false'*) print -u2 "notch-activity: ${1}" ;;
+  esac
+}
+
+if (( wait_seconds > 0 )); then
+  # Keep the connection open; print the first clicked action id.
+  line="$(exchange "$payload" "$wait_seconds" '"action"')"
+  handle_error "$line"
+  [[ "$line" == *'"action"'* ]] && reply_field action "$line"
+else
+  line="$(exchange "${payload%\}},\"close\":true}" 3 '"ok"')"
+  handle_error "$line"
+fi

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>The optional music visualizer analyses what your Mac is playing to animate the bars beside the notch. Audio is never recorded, stored or sent.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Dictation: turns your speech into text on this Mac, only while "Listening" shows in the notch. Nothing is recorded or sent anywhere.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Dictation uses on-device speech recognition; audio never leaves your Mac.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Shows a quick mirror in the notch when you open it. The camera turns off as soon as you leave the mirror; nothing is recorded.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Shows today's events and a heads-up before they start, beside the notch. Nothing leaves your Mac.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Shows today's reminders in the notch and lets you check them off. Nothing leaves your Mac.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Lets the media controls beside the notch play, pause and skip tracks in Spotify or Music, and show the current album artwork. Only used when you click a control.</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>No analytics or telemetry. Notification and clipboard content stay on this Mac.</string>
+	<key>SUFeedURL</key>
+	<string>$(BARTU_UPDATE_FEED_URL)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(BARTU_UPDATE_PUBLIC_KEY)</string>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+	<key>SUEnableInstallerLauncherService</key>
+	<false/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+</dict>
+</plist>

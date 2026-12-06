@@ -1,0 +1,18 @@
+// Signing for everyone who builds Bartu from source.
+//
+// Default: "Sign to Run Locally" (ad-hoc), no Apple account needed, and
+// no WeatherKit (that entitlement needs a paid team; the Weather tab then
+// says it is unavailable).
+//
+// Ad-hoc signatures change on every build, and macOS ties the
+// Accessibility grant to the signature, so you'd re-grant it after each
+// rebuild. To avoid that, copy Config/Local.xcconfig.example to
+// Config/Local.xcconfig (git-ignored) and put your own team there; a free
+// Apple ID "Personal Team" is enough.
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+BARTU_ENTITLEMENTS = Bartu/Bartu.entitlements
+
+#include? "Local.xcconfig"

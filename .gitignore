@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+.claude/worktrees/
+*.profraw
+.latest-derived/
+dist/
+signing/
+Config/Local.xcconfig
+backend/
