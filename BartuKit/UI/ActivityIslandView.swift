@@ -220,12 +220,22 @@ private struct ExternalActivityView: View {
         }
     }
 
+    /// The card's light: state colour, or indigo while working.
+    private var glow: Color {
+        switch activity.state {
+        case .completed?, .failed?, .needsAction?, .waiting?: stateColor
+        default: IslandTint.color(.indigo)
+        }
+    }
+
     var body: some View {
         ZStack(alignment: .topLeading) {
             IslandCompactRow(wingWidth: layout.wingWidth, notchSize: layout.notchSize) {
                 Image(systemName: activity.icon)
                     .font(.system(size: HUDMetrics.glyph, weight: .semibold))
-                    .foregroundStyle(.white.opacity(IslandOpacity.primary))
+                    .foregroundStyle(layout.style == .externalCard ? glow : .white.opacity(IslandOpacity.primary))
+                    .shadow(color: layout.style == .externalCard ? glow.opacity(0.7) : .clear, radius: 5)
+                    .symbolEffect(.pulse, isActive: activity.state == .working)
             } trailing: {
                 HStack(spacing: 4) {
                     Image(systemName: activity.displaySymbol)
@@ -240,7 +250,13 @@ private struct ExternalActivityView: View {
                 }
             }
             .padding(.horizontal, layout.flareRadius)
-            if layout.style == .externalCard { card }
+            if layout.style == .externalCard {
+                RadialGradient(colors: [glow.opacity(0.26), glow.opacity(0.07), .clear],
+                               center: UnitPoint(x: 0.12, y: 1.05), startRadius: 2, endRadius: layout.size.width * 0.65)
+                    .allowsHitTesting(false)
+                    .animation(IslandMotion.value, value: activity.state)
+                card
+            }
         }
         .frame(width: layout.size.width, height: layout.size.height, alignment: .topLeading)
         .accessibilityElement(children: .contain)
@@ -263,7 +279,18 @@ private struct ExternalActivityView: View {
                 .font(IslandTypography.font(IslandTypography.metadata))
                 .foregroundStyle(stateColor)
             if let progress = activity.progress {
-                IslandLevelBar(level: progress).frame(height: 3).padding(.top, 3)
+                GeometryReader { proxy in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(.white.opacity(IslandOpacity.trackHover))
+                        Capsule()
+                            .fill(LinearGradient(colors: [glow.opacity(0.75), glow], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: max(0, min(1, progress)) * proxy.size.width)
+                            .shadow(color: glow.opacity(0.7), radius: 4)
+                    }
+                }
+                .frame(height: 4)
+                .padding(.top, 4)
+                .animation(IslandMotion.value, value: progress)
             }
             if !activity.actions.isEmpty || activity.app != nil {
                 HStack(spacing: 6) {

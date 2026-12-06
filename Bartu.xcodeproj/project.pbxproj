@@ -55,6 +55,7 @@
 		374F772E16E6FB2A9F0142EA /* NotificationIslandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7257814971CD505EB05B2C1 /* NotificationIslandView.swift */; };
 		385A783D6B52F239CBE73604 /* FileTransferMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA5EF439AAEEC4E220E4FA4 /* FileTransferMonitor.swift */; };
 		38EBC4B9539E9A5D61428FD9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4F78D333B1D8B8B8177837F0 /* Assets.xcassets */; };
+		39D7E17971CC53BCD30C4192 /* DebugDemoTour.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBA25FC01E261F352B3255E /* DebugDemoTour.swift */; };
 		3A97CF5BBDAF97116586EF0D /* FileActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF10359AA83A42144531A2D /* FileActions.swift */; };
 		3BCD67700A85C2CE450CA63A /* ScreenshotWorkspaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F4FE60B426AE7053367B96 /* ScreenshotWorkspaceTests.swift */; };
 		3C77F70914C2B5161F27DA8C /* SystemAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C08941212FDB09A4842EBA /* SystemAccessibility.swift */; };
@@ -472,6 +473,7 @@
 		CBB2B18DE961095DBC5BC255 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
 		CC76DE8AB47117B0574A4568 /* Bartu-WeatherKit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Bartu-WeatherKit.entitlements"; sourceTree = "<group>"; };
 		CC7DAA71409A626F69F66346 /* RemoteNotificationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteNotificationStore.swift; sourceTree = "<group>"; };
+		CCBA25FC01E261F352B3255E /* DebugDemoTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDemoTour.swift; sourceTree = "<group>"; };
 		CD9EB68FD40807FA6A6CB35C /* NotchContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchContainerView.swift; sourceTree = "<group>"; };
 		CDDD1AEA7526BCF402308BFE /* AppUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
 		CEF4FF3DC922F51CCEEA29F1 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -1013,6 +1015,7 @@
 				230597D3E14930305D060D31 /* DebugBannerIdentityInspector.swift */,
 				EC45DD3859DA36F9E07251F1 /* DebugCalendarProvider.swift */,
 				A23C7FB0FFE5166BA651AFAF /* DebugController.swift */,
+				CCBA25FC01E261F352B3255E /* DebugDemoTour.swift */,
 				73113B369181C6D7C3BF8D8C /* DebugHotKey.swift */,
 				454D471BD6C767557F2869CF /* DebugMediaDriver.swift */,
 				6C7B3B38F050A491416BE140 /* DebugPointerDriver.swift */,
@@ -1345,6 +1348,7 @@
 				A9C3347604339F17004B059F /* DebugBannerIdentityInspector.swift in Sources */,
 				512A179BDA23CA67985E56D0 /* DebugCalendarProvider.swift in Sources */,
 				A4A57A93F09F318DA674AEFE /* DebugController.swift in Sources */,
+				39D7E17971CC53BCD30C4192 /* DebugDemoTour.swift in Sources */,
 				C794520FEC36A2BC2EF30B08 /* DebugEnvironment.swift in Sources */,
 				C9FF3CC5702A579FB5553179 /* DebugHotKey.swift in Sources */,
 				0A8596C78BB76582162E2E58 /* DebugMediaDriver.swift in Sources */,

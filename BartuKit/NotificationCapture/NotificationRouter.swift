@@ -83,6 +83,11 @@ final class NotificationRouter {
     /// Starts consuming a source's event stream (idempotent per source).
     /// Simulated sources pass `recordsApplications: false` so test
     /// notifications don't add apps to the Applications list.
+    #if DEBUG
+    /// While true, real notifications are dropped (simulated ones still show).
+    var demoMuted = false
+    #endif
+
     func attach(_ source: NotificationSource, recordsApplications: Bool = true) {
         let key = ObjectIdentifier(source)
         guard consumers[key] == nil else { return }
@@ -108,6 +113,10 @@ final class NotificationRouter {
                 bundleIdentifier: notification.bundleIdentifier
             )
         }
+        #if DEBUG
+        // The demo tour plays only synthetic content (safe to record).
+        if demoMuted, recordsApplication { return }
+        #endif
         guard settings.showNotifications else {
             Log.presentation.debug("Dropped: notifications in the island are off")
             return

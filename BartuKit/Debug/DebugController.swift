@@ -55,7 +55,7 @@ final class DebugController {
         }
     }
 
-    private func run(command: String) {
+    func run(command: String) {
         Log.app.info("DEBUG command: \(command, privacy: .public)")
         let fixtures: [String: NotificationFixture] = [
             "whatsApp": .whatsApp, "telegram": .telegram, "mail": .mail, "generic": .genericFallback,

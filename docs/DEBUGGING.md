@@ -40,3 +40,12 @@ model — is described in ARCHITECTURE.md › *Design system*.
 
 
 More: `scripts/visual-audit.sh` (offscreen renders of every state), `renderMedia`, `renderExpanded`, `renderPill`, `annotateDemo`, `quickLookTest`, `volumeKeyTest`, `settings:<pane>`.
+
+## Demo tour (recording videos)
+
+`scripts/debug-command.sh demoTour` plays a ~45 s tour with synthetic
+content only: music (wings, strip, panel), a volume sweep, charging,
+AirPods, a made-up message, a coding agent asking for approval, a download,
+a Shortcuts message, and the Timers and Stats dashboards. Real
+notifications are muted while it runs. It starts after 3 s
+(`demoTourNow`: right away); `demoStop` ends it early. DEBUG builds only.

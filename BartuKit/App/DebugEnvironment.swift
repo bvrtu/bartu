@@ -12,6 +12,8 @@ import SwiftUI
 final class DebugEnvironment {
     unowned let env: AppEnvironment
     let controller: DebugController
+    private lazy var demoTour = DebugDemoTour(
+        env: env, command: { [controller] in controller.run(command: $0) }, simulate: { [controller] in controller.simulate($0) })
 
     init(env: AppEnvironment) {
         self.env = env
@@ -106,6 +108,9 @@ final class DebugEnvironment {
             // The menu bar's right end (clock / Control Center): system UI, no user content.
             let width = NSScreen.screens.first?.frame.width ?? 0
             ElementPicker.probe(at: CGPoint(x: width - 40, y: 10)) { Log.app.notice("[ElementProbe] \($0, privacy: .public)") }
+        case "demoTour": demoTour.start()
+        case "demoTourNow": demoTour.start(delay: 0.5)
+        case "demoStop": demoTour.stop()
         case "shelfFill": env.shelf.add(DebugDashboardFixtures.demoFiles())
         // Same path as ⌘Q / the menu's Quit (applicationWillTerminate).
         case "quit": NSApp.terminate(nil)
@@ -355,6 +360,14 @@ final class DebugEnvironment {
             if case .progress(let content) = transfers.snapshot(at: Date()) { render("download", .status(content)) }
             transfers.update(download.id, fraction: 1)
             if case .finished(let content) = transfers.ended(download.id, at: Date()) { render("download-done", .status(content)) }
+            func agent(_ name: String, _ state: AgentState, _ title: String, _ progress: Double?, _ actions: [ExternalActivityRequest.Action] = []) {
+                render(name, .external(ExternalActivity(key: "demo", clientID: "demo", senderName: "Claude Code", source: "Claude Code",
+                    title: title, subtitle: "bartu · main", icon: "sparkles", state: state, progress: progress, app: nil,
+                    actions: actions, startedAt: Date(timeIntervalSinceNow: -240), updatedAt: Date())), .hovered)
+            }
+            agent("agent-working", .working, "Refactoring the parser", 0.72)
+            agent("agent-approve", .needsAction, "Run the test suite?", nil, [.init(id: "approve", title: "Approve"), .init(id: "deny", title: "Deny")])
+            agent("agent-done", .completed, "All 589 tests passed", 1)
             render("shortcut-message", .status(StatusContent(kind: .message, symbol: "cup.and.saucer.fill", tint: .indigo,
                                                              title: "Coffee break", subtitle: "Back in 10 minutes",
                                                              accessibilityLabel: "Coffee break")))
