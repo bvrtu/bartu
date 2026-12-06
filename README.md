@@ -80,9 +80,8 @@ screen.
 2. Drag Bartu to Applications and open it.
 3. Grant **Accessibility** when asked (needed to read notification banners).
 
-> If macOS says the app can't be checked for malicious software, open
-> **System Settings › Privacy & Security** and click **Open Anyway** (only
-> needed until releases are notarized).
+Releases are signed with Developer ID and notarized by Apple. Bartu updates
+itself (menu bar icon › Check for Updates…).
 
 Requirements: macOS 15 or newer, Apple silicon or Intel.
 
