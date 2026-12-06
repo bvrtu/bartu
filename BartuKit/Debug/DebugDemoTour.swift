@@ -95,10 +95,10 @@ final class DebugDemoTour {
 
         // 5. A coding agent: working, asks for approval, done.
         let started = Date()
-        func agent(_ state: AgentState, _ title: String, progress: Double?, actions: [ExternalActivityRequest.Action] = []) {
+        func agent(_ state: AgentState, _ title: String, progress: Double?, app: String? = nil) {
             let activity = ExternalActivity(
                 key: Self.agentID, clientID: "demo", senderName: "Claude Code", source: "Claude Code", title: title,
-                subtitle: "bartu · main", icon: "sparkles", state: state, progress: progress, app: nil, actions: actions,
+                subtitle: "bartu · main", icon: "sparkles", state: state, progress: progress, app: app, actions: [],
                 startedAt: started, updatedAt: Date())
             env.activities.submit(id: Self.agentID, priority: .deviceConnection, presentation: .peek, content: .external(activity))
         }
@@ -106,8 +106,7 @@ final class DebugDemoTour {
         guard await wait(1.6) else { return }
         agent(.working, "Refactoring the parser", progress: 0.72)
         guard await wait(1.4) else { return }
-        agent(.needsAction, "Run the test suite?", progress: nil,
-              actions: [.init(id: "approve", title: "Approve"), .init(id: "deny", title: "Deny")])
+        agent(.needsAction, "Claude needs your permission to use Bash", progress: nil, app: "com.apple.Terminal")
         guard await wait(3.2) else { return }
         agent(.completed, "All 589 tests passed", progress: 1)
         guard await wait(2.6) else { return }

@@ -360,13 +360,15 @@ final class DebugEnvironment {
             if case .progress(let content) = transfers.snapshot(at: Date()) { render("download", .status(content)) }
             transfers.update(download.id, fraction: 1)
             if case .finished(let content) = transfers.ended(download.id, at: Date()) { render("download-done", .status(content)) }
-            func agent(_ name: String, _ state: AgentState, _ title: String, _ progress: Double?, _ actions: [ExternalActivityRequest.Action] = []) {
-                render(name, .external(ExternalActivity(key: "demo", clientID: "demo", senderName: "Claude Code", source: "Claude Code",
-                    title: title, subtitle: "bartu · main", icon: "sparkles", state: state, progress: progress, app: nil,
+            func agent(_ name: String, _ state: AgentState, _ title: String, _ progress: Double?, _ actions: [ExternalActivityRequest.Action] = [],
+                       app: String? = nil, source: String = "Claude Code") {
+                render(name, .external(ExternalActivity(key: "demo", clientID: "demo", senderName: source, source: source,
+                    title: title, subtitle: "bartu · main", icon: source == "Claude Code" ? "sparkles" : "terminal", state: state, progress: progress, app: app,
                     actions: actions, startedAt: Date(timeIntervalSinceNow: -240), updatedAt: Date())), .hovered)
             }
             agent("agent-working", .working, "Refactoring the parser", 0.72)
-            agent("agent-approve", .needsAction, "Run the test suite?", nil, [.init(id: "approve", title: "Approve"), .init(id: "deny", title: "Deny")])
+            agent("agent-approve", .needsAction, "Claude needs your permission to use Bash", nil, app: "com.apple.Terminal")
+            agent("script-approve", .needsAction, "Deploy to production?", nil, [.init(id: "approve", title: "Approve"), .init(id: "deny", title: "Deny")], source: "deploy.sh")
             agent("agent-done", .completed, "All 589 tests passed", 1)
             render("shortcut-message", .status(StatusContent(kind: .message, symbol: "cup.and.saucer.fill", tint: .indigo,
                                                              title: "Coffee break", subtitle: "Back in 10 minutes",

@@ -25,9 +25,9 @@ pay, no accounts, no telemetry.
 - **Your real notifications, in the notch.** macOS notifications and those
   mirrored from your iPhone, with the right app icon, grouped by sender,
   expanding on hover.
-- **Live activities for the terminal.** Claude Code, Codex or any script
-  can show "working / waiting / done" in the notch and ask you to approve
-  with a button. One command:
+- **Live activities for the terminal.** Claude Code and Codex show
+  "working / needs you / done" in the notch, one click from their terminal.
+  Any script can do the same, and add Approve / Deny buttons:
   `scripts/notch-activity --id build --title "Building" --state working`.
 - **Feels native.** Springy, lit, animated: volume and brightness with
   rubber-band limits, a charging energy sweep, an AirPods card with battery
@@ -162,7 +162,7 @@ scripts/notch-activity --id build --title "Build passed" --state completed
 ```
 
 <p align="center">
-  <img src="docs/images/agents.png" alt="A coding agent working, asking for approval, and done" width="460">
+  <img src="docs/images/agents.png" alt="Claude Code working, needing permission and done; a script asking Approve or Deny" width="760">
 </p>
 
 Ready-made hooks: `scripts/claude-code-notch-hook` (Claude Code) and
