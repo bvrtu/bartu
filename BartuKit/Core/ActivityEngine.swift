@@ -298,6 +298,12 @@ final class ActivityEngine {
         self.scheduler = scheduler
     }
 
+    #if DEBUG
+    /// While set, only ids it admits can be submitted (the demo tour keeps
+    /// real activities, such as a calendar heads-up, off a recording).
+    @ObservationIgnored var admits: ((String) -> Bool)?
+    #endif
+
     var now: Date { scheduler.now }
 
     /// Adds or updates an activity. `duration` sets a TTL from now.
@@ -305,6 +311,9 @@ final class ActivityEngine {
         id: String, priority: ActivityPriority, presentation: ActivityPresentation,
         content: ActivityContent, duration: TimeInterval? = nil, policy: ActivityPolicy? = nil
     ) {
+        #if DEBUG
+        if let admits, !admits(id) { return }
+        #endif
         let now = scheduler.now
         let policy = policy ?? .standard(for: priority)
         let existing = activities[id]
