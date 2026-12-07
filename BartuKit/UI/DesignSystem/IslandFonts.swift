@@ -13,7 +13,11 @@ enum IslandFonts {
     static func registerIfNeeded() {
         guard !registered else { return }
         registered = true
+        #if SWIFT_PACKAGE
+        let bundle = Bundle.module
+        #else
         let bundle = Bundle(for: BundleToken.self)
+        #endif
         for name in ["PixelifySans"] {
             guard let url = bundle.url(forResource: name, withExtension: "ttf") else {
                 Log.app.error("[Fonts] \(name, privacy: .public).ttf missing from \(bundle.bundlePath, privacy: .public)")

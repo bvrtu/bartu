@@ -13,7 +13,8 @@ let package = Package(
     targets: [
         .target(
             name: "BartuKit",
-            path: "BartuKit"
+            path: "BartuKit",
+            resources: [.process("Resources/Fonts")]
         ),
         .executableTarget(
             name: "Bartu",
