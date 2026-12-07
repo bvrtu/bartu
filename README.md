@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/icon.png" alt="Bartu icon" width="128" height="128">
+
 # Bartu
 
 **A free, open-source Dynamic Island for your Mac's notch.**
