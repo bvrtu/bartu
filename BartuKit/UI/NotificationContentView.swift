@@ -79,7 +79,7 @@ struct NotificationContentView: View {
     private func textStack(_ display: NotificationDisplayModel) -> some View {
         VStack(alignment: .leading, spacing: metrics.lineSpacing) {
             HStack(alignment: .firstTextBaseline, spacing: metrics.captionSpacing) {
-                Text(display.primary)
+                IslandDecodingText(text: display.primary)
                     .font(IslandTypography.font(metrics.titleFont))
                     .foregroundStyle(.white.opacity(IslandOpacity.primary))
                     .lineLimit(1)
@@ -116,7 +116,7 @@ struct NotificationContentView: View {
                 NotificationGroupRows(rows: display.groupRows, metrics: metrics)
                     .transition(.opacity)
             } else if let body = display.body, !body.isEmpty {
-                Text(body)
+                IslandDecodingText(text: body, duration: 0.8)
                     .font(IslandTypography.font(metrics.bodyFont))
                     .foregroundStyle(.white.opacity(IslandOpacity.body))
                     .lineLimit(layout.bodyLineLimit)

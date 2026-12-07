@@ -10,21 +10,34 @@ enum IslandDesign {}
 
 enum IslandTypography {
     /// Primary line: notification sender, track title in the expanded panel.
-    static var title: NSFont { NSFont.systemFont(ofSize: 16, weight: .semibold) }
+    static var title: NSFont { system(16, .semibold) }
     /// Message body.
-    static var body: NSFont { NSFont.systemFont(ofSize: 14, weight: .regular) }
+    static var body: NSFont { system(14, .regular) }
     /// Secondary line (artist, subtitle).
-    static var secondary: NSFont { NSFont.systemFont(ofSize: 13, weight: .regular) }
+    static var secondary: NSFont { system(13, .regular) }
     /// Compact strip (hovered media): title and artist on one line.
-    static var stripTitle: NSFont { NSFont.systemFont(ofSize: 12.5, weight: .semibold) }
-    static var stripSecondary: NSFont { NSFont.systemFont(ofSize: 12.5, weight: .regular) }
+    static var stripTitle: NSFont { system(12.5, .semibold) }
+    static var stripSecondary: NSFont { system(12.5, .regular) }
     /// Tertiary metadata: source app, player name.
-    static var metadata: NSFont { NSFont.systemFont(ofSize: 10.5, weight: .medium) }
+    static var metadata: NSFont { system(10.5, .medium) }
     /// Times next to progress.
-    static var time: NSFont { NSFont.monospacedDigitSystemFont(ofSize: 10, weight: .medium) }
-    static var badge: NSFont { NSFont.monospacedDigitSystemFont(ofSize: 9.5, weight: .semibold) }
+    static var time: NSFont { digits(10, .medium) }
+    static var badge: NSFont { digits(9.5, .semibold) }
 
     static func font(_ font: NSFont) -> Font { Font(font as CTFont) }
+
+    /// System type, or SF Mono for monospaced themes (ASCII, Terminal).
+    static func system(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont {
+        IslandTheme.current.isMonospaced
+            ? NSFont.monospacedSystemFont(ofSize: size * 0.94, weight: weight)
+            : NSFont.systemFont(ofSize: size, weight: weight)
+    }
+
+    static func digits(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont {
+        IslandTheme.current.isMonospaced
+            ? NSFont.monospacedSystemFont(ofSize: size * 0.94, weight: weight)
+            : NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
+    }
 }
 
 // MARK: - Color / opacity (monochrome on black)

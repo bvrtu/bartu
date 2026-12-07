@@ -165,6 +165,7 @@
 		B129BA2F2FB8E62DBEAA8FF9 /* WeatherKitProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A51F6DB1ED7A234785B847A /* WeatherKitProvider.swift */; };
 		B1D9E62BB316EC57C6FB7B7E /* NotificationRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2722908EB29EE22EAA9E3F9 /* NotificationRouter.swift */; };
 		B24B7DB7101D6781471E4AD2 /* MicroInteractions.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47C6D507D1FF2E29E63BDBB /* MicroInteractions.swift */; };
+		B25BC625ED2E1A40608CB4A0 /* IslandThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 283A917998C107BB32EB0D97 /* IslandThemeTests.swift */; };
 		B51020878E109A25C94F3358 /* IslandComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4446FFB8E831C88AC3CD77A /* IslandComponents.swift */; };
 		B5AC3E7E48DDC49EA35E7B99 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D47396699057207669496B /* AppEnvironment.swift */; };
 		B64B5C69D84A9CFF9890B83A /* ClipboardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E916783FDD0E7E0F30A2A2 /* ClipboardStore.swift */; };
@@ -180,6 +181,7 @@
 		BFE3276A7FB09FF7D4D59149 /* Milestone4Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 030053233346523A73D82F37 /* Milestone4Tests.swift */; };
 		C0E1A8A9F86723DD2C0F2BB8 /* NotchGeometryResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DAB0B02E08EB661AEE91EB /* NotchGeometryResolver.swift */; };
 		C13F49A52CEEFD8304904601 /* Annotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E8F14EEFBE5DFBC96C2B5A4 /* Annotation.swift */; };
+		C175DD3872C86ABF83376C5E /* IslandTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A847DCCA9EBC080606D66B /* IslandTheme.swift */; };
 		C1D8312A8D866EBD5CD7AEE6 /* MediaControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86561BE50097C1BAAC307F21 /* MediaControls.swift */; };
 		C223E1127FFC65479B1F6CE3 /* DebugRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BF7108B7FD2DE505C00B40 /* DebugRenderer.swift */; };
 		C231278C3867842885C8C235 /* TimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C3E2573B8357AEB9F153C0 /* TimerStore.swift */; };
@@ -320,6 +322,7 @@
 		21A5C9B5730BD3A8E65CDD07 /* ApplicationIconResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationIconResolver.swift; sourceTree = "<group>"; };
 		230597D3E14930305D060D31 /* DebugBannerIdentityInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugBannerIdentityInspector.swift; sourceTree = "<group>"; };
 		2523BAB2D11ACD4A160D370B /* ColorPickerModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerModule.swift; sourceTree = "<group>"; };
+		283A917998C107BB32EB0D97 /* IslandThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandThemeTests.swift; sourceTree = "<group>"; };
 		2A12C406AF446F24121A11EA /* AXSnapshotter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AXSnapshotter.swift; sourceTree = "<group>"; };
 		2A3FF7D609366BB1DBB77060 /* DashboardClipboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardClipboardView.swift; sourceTree = "<group>"; };
 		2C1EAF1234C80A82473EC311 /* PeekFirstTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeekFirstTests.swift; sourceTree = "<group>"; };
@@ -331,6 +334,7 @@
 		36F8E74D529E0F36F6F0D8CE /* media-stream-guard.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "media-stream-guard.pl"; sourceTree = "<group>"; };
 		372E9DFF92320B78379DDD3C /* TextResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextResult.swift; sourceTree = "<group>"; };
 		375C07C8EA61DA7816FFAD90 /* BannerIconTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerIconTests.swift; sourceTree = "<group>"; };
+		37A847DCCA9EBC080606D66B /* IslandTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandTheme.swift; sourceTree = "<group>"; };
 		384890376716F7CE0C33A989 /* ReleaseGateATests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseGateATests.swift; sourceTree = "<group>"; };
 		38B5FCE00105491F74C85F41 /* IslandGauges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandGauges.swift; sourceTree = "<group>"; };
 		3A03C6021B8EB67B46145D2A /* NotificationFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationFixtures.swift; sourceTree = "<group>"; };
@@ -701,6 +705,7 @@
 				C234ED30E8984E3B0CFB3380 /* GeometryAndLayoutTests.swift */,
 				681F44825AC9320D039DB6D4 /* IconResolutionV2Tests.swift */,
 				8FEDC411D3A6B4FB8124CCA6 /* IntegrationSecurityTests.swift */,
+				283A917998C107BB32EB0D97 /* IslandThemeTests.swift */,
 				B048D1EF2216439CBDE0033E /* LocalizationTests.swift */,
 				F026D55A0CB7716F71FC10E9 /* LyricsTests.swift */,
 				56F9D3F9839E0B1E738F588F /* MediaDepthTests.swift */,
@@ -817,6 +822,7 @@
 				F4446FFB8E831C88AC3CD77A /* IslandComponents.swift */,
 				95388200C4A84C5D482F3034 /* IslandDesign.swift */,
 				38B5FCE00105491F74C85F41 /* IslandGauges.swift */,
+				37A847DCCA9EBC080606D66B /* IslandTheme.swift */,
 				D47C6D507D1FF2E29E63BDBB /* MicroInteractions.swift */,
 				69C08941212FDB09A4842EBA /* SystemAccessibility.swift */,
 			);
@@ -1257,6 +1263,7 @@
 				5979D10B80F8BE4149B47353 /* GeometryAndLayoutTests.swift in Sources */,
 				70DCD3E0BFF579C2D37B651A /* IconResolutionV2Tests.swift in Sources */,
 				FE925732396DAA19707899E0 /* IntegrationSecurityTests.swift in Sources */,
+				B25BC625ED2E1A40608CB4A0 /* IslandThemeTests.swift in Sources */,
 				CE266DECEFD7121715C643C5 /* LocalizationTests.swift in Sources */,
 				CF5D89CDB1A8D31961C1394A /* LyricsTests.swift in Sources */,
 				C6EFFB0226F9A4351656FC2E /* MediaDepthTests.swift in Sources */,
@@ -1392,6 +1399,7 @@
 				637B397D630BBFDA27C3E25D /* IslandGauges.swift in Sources */,
 				8C31858E79D8DDF3D627BC31 /* IslandLayout.swift in Sources */,
 				56CD4C46017E99B003AC7028 /* IslandMetrics.swift in Sources */,
+				C175DD3872C86ABF83376C5E /* IslandTheme.swift in Sources */,
 				0CC50B339763BA363AE60E5F /* KeyedArchiveTable.swift in Sources */,
 				EA9AF39000AB4CDB56E65EE1 /* KnownAppIdentity.swift in Sources */,
 				41F3B772BDA04D82DB4A397A /* LaunchAtLoginManager.swift in Sources */,

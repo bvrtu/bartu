@@ -59,6 +59,16 @@ pay, no accounts, no telemetry.
 
 <br clear="right">
 
+**Themes**
+- **Standard**, **ASCII** (monospaced type over a slowly moving field of
+  characters; text decodes in), **Terminal** (green phosphor, scanlines,
+  falling characters) and **Neon** (a glowing edge that travels around the
+  island). Settings › Appearance › Theme.
+
+<p align="center">
+  <img src="docs/images/themes.png" alt="Standard, ASCII, Terminal and Neon themes" width="760">
+</p>
+
 **Dashboard** (click the notch)
 - Home: glanceable cards for music, next event, reminders, timer, weather.
 - Calendar & Reminders, Weather, Timers, system Stats.
@@ -111,7 +121,7 @@ is asked the first time you use the feature that needs it, never at launch.
 | Calendars, Reminders | Calendar tab, Home cards, event heads-ups |
 | Camera | Tools › Mirror |
 | Microphone, Speech Recognition | On-device dictation |
-| Screen Recording | Screenshots and text from screen |
+| Screen Recording | Screenshots, text from screen, and reading an app's icon from its banner (only the 32 pt icon square, never the text) |
 | System Audio Recording | The optional audio visualizer (analysed in memory, never recorded) |
 
 ## Privacy

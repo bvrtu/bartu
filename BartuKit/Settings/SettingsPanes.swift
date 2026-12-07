@@ -94,7 +94,7 @@ enum SettingsPane: String, CaseIterable, Identifiable, Sendable {
         case .general:
             [.key(\.showNotifications), .key(\.displayDuration), .key(\.hideWhenScreenLocked)]
         case .appearance:
-            [.key(\.islandAppearance), .key(\.islandWidth), .key(\.animationIntensity), .key(\.interactionFeel), .key(\.density),
+            [.key(\.islandTheme), .key(\.islandAppearance), .key(\.islandWidth), .key(\.animationIntensity), .key(\.interactionFeel), .key(\.density),
              .key(\.homeModuleOrder), .key(\.hiddenHomeModules), .key(\.idleNotchHoverEnabled), .key(\.notchHoverSensitivity), .key(\.longDwellOpensHome)]
         case .notifications:
             [.key(\.expandNotificationOnHover), .key(\.richLinkPreviews), .key(\.downloadOfficialAppIcons), .key(\.captureBannerIcons),

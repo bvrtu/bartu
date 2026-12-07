@@ -26,6 +26,10 @@ final class IslandViewModel {
     var linkPreviews: LinkPreviewProvider?
     /// Settings › Appearance › Island.
     var appearance: IslandAppearance = .classicBlack
+    /// Settings › Appearance › Theme.
+    var theme: IslandTheme = .standard {
+        didSet { IslandTheme.current = theme }
+    }
     /// System accessibility display preferences (re-renders the island).
     var accessibility = AccessibilitySnapshot()
     /// Auto-dismiss window of the notification on screen (nil: paused).
@@ -202,6 +206,13 @@ struct NotificationIslandView: View {
         return IslandShellFill(appearance: model.appearance, bridgeHeight: geometry.isPill ? 0 : geometry.notchHeight, accent: accent)
             .clipShape(shape)
             .frame(width: shell.size.width, height: shell.size.height)
+            // The theme's living layer, behind the content, only while open.
+            .overlay {
+                IslandThemeLayer(theme: model.theme, shape: shape, topInset: geometry.isPill ? 0 : geometry.notchHeight)
+                    .opacity(collapsed ? 0 : 1)
+                    .animation(IslandMotion.contentIn, value: collapsed)
+                    .allowsHitTesting(false)
+            }
             .overlay(alignment: .top) {
                 ZStack(alignment: .top) {
                     if let activity, let shown = coordinator.shown {
@@ -273,6 +284,7 @@ struct NotificationIslandView: View {
                     .allowsHitTesting(false)
             }
             .clipShape(shape)
+            .modifier(IslandThemeContent(theme: model.theme))
             .compositingGroup()
             .shadow(color: .black.opacity(shell.shadow ? IslandOpacity.shadow : 0),
                     radius: NotchStyle.shadowRadius, y: NotchStyle.shadowYOffset)

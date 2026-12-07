@@ -242,6 +242,7 @@ final class AppEnvironment {
         let model = windowController.viewModel
         model.interactionFeel = settings.interactionFeel
         model.appearance = settings.islandAppearance
+        model.theme = settings.islandTheme
         model.mediaOptions = MediaDisplayOptions(skipButtons: settings.mediaSkipButtons, appearance: settings.artworkAppearance,
                                                  visualizer: settings.visualizerStyle)
         windowController.updateSentinel()
@@ -270,7 +271,7 @@ extension AppSettings {
         _ = (showNotifications, noNotchBehavior, displayChoice, disabledDisplays, islandWidth)
         _ = (showVolumeHUD, showBrightnessHUD, replaceSystemVolumeHUD)
         _ = (showNowPlaying, systemWideNowPlaying, mediaSkipButtons, artworkAppearance, syncedLyricsEnabled, visualizerStyle)
-        _ = (islandAppearance, interactionFeel, density, homeModuleOrder, hiddenHomeModules, idleNotchHoverEnabled, notchHoverSensitivity)
+        _ = (islandAppearance, islandTheme, interactionFeel, density, homeModuleOrder, hiddenHomeModules, idleNotchHoverEnabled, notchHoverSensitivity)
         _ = (showPowerActivities, showDeviceActivities, showPrivacyActivities, showFocusActivities, showFileTransfers)
         _ = (shelfEnabled, shelfRetention, clipboardEnabled, clipboardPersistent, clipboardHotKeyEnabled)
         _ = (clipboardPrivateMode, clipboardExpiry, clipboardMaxItems, clipboardCapturesImages, clipboardCapturesFiles,

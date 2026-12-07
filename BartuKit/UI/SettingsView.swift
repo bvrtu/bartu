@@ -267,6 +267,10 @@ private struct AppearancePane: View {
     var body: some View {
         @Bindable var settings = environment.settings
         Section("Island") {
+            Picker("Theme", selection: $settings.islandTheme) {
+                ForEach(IslandTheme.allCases) { Text($0.title).tag($0) }
+            }
+            Caption(settings.islandTheme.detail)
             Picker("Style", selection: $settings.islandAppearance) {
                 ForEach(IslandAppearance.allCases) { Text($0.title).tag($0) }
             }

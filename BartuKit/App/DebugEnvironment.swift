@@ -1,5 +1,6 @@
 #if DEBUG
 import AppKit
+import ScreenCaptureKit
 import ApplicationServices
 import Quartz
 import SwiftUI
@@ -41,6 +42,31 @@ final class DebugEnvironment {
     private func run(_ command: String) -> Bool {
         let env = env
         switch command {
+        case let c where c.hasPrefix("theme:"):
+            if let theme = IslandTheme(rawValue: String(c.dropFirst("theme:".count))) { env.settings.islandTheme = theme }
+            return true
+        case let c where c.hasPrefix("snapshotIsland:"):
+            // Captures only Bartu's own island window (never other apps).
+            let path = String(c.dropFirst("snapshotIsland:".count))
+            guard let window = env.windowController.panel else { return true }
+            let windowID = CGWindowID(window.windowNumber)
+            Task { @MainActor in
+                do {
+                    let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+                    guard let target = content.windows.first(where: { $0.windowID == windowID }) else { return }
+                    let filter = SCContentFilter(desktopIndependentWindow: target)
+                    let config = SCStreamConfiguration()
+                    config.width = Int(target.frame.width * 2)
+                    config.height = Int(target.frame.height * 2)
+                    config.showsCursor = false
+                    let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+                    try NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?
+                        .write(to: URL(fileURLWithPath: path))
+                } catch {
+                    Log.app.error("[Debug] snapshotIsland failed: \(error.localizedDescription, privacy: .public)")
+                }
+            }
+            return true
         case let c where c.hasPrefix("learnBannerIcon:"):
             // learnBannerIcon:<app name>=<png path> — as if a banner showed it.
             let parts = String(c.dropFirst("learnBannerIcon:".count)).split(separator: "=", maxSplits: 1).map(String.init)

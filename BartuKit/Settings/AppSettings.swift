@@ -54,6 +54,7 @@ final class AppSettings {
         static let replaceVolumeHUD = "experimentalReplaceVolumeHUD"
         static let mirrorCamera = "mirrorCameraID"
         static let appearance = "islandAppearance"
+        static let theme = "islandTheme"
         static let mirrorFlipped = "mirrorShowsMirrored"
         static let power = "showPowerActivities"
         static let devices = "showDeviceActivities"
@@ -259,6 +260,11 @@ final class AppSettings {
 
     var islandAppearance: IslandAppearance {
         didSet { defaults.set(islandAppearance.rawValue, forKey: Key.appearance) }
+    }
+
+    /// Overall look: Standard, ASCII, Terminal, Neon.
+    var islandTheme: IslandTheme {
+        didSet { defaults.set(islandTheme.rawValue, forKey: Key.theme) }
     }
 
     /// The mirror's camera (nil = Automatic, which prefers the built-in one).
@@ -498,6 +504,7 @@ final class AppSettings {
         mediaSkipButtons = defaults.object(forKey: Key.mediaSkipButtons) as? Bool ?? false
         mediaSwipeAction = defaults.string(forKey: Key.mediaSwipe).flatMap(MediaSwipeAction.init(rawValue:)) ?? .tracks
         islandAppearance = defaults.string(forKey: Key.appearance).flatMap(IslandAppearance.init(rawValue:)) ?? .classicBlack
+        islandTheme = defaults.string(forKey: Key.theme).flatMap(IslandTheme.init(rawValue:)) ?? .standard
         mirrorCameraID = defaults.string(forKey: Key.mirrorCamera)
         mirrorShowsMirrored = defaults.object(forKey: Key.mirrorFlipped) as? Bool ?? true
         replaceSystemVolumeHUD = defaults.bool(forKey: Key.replaceVolumeHUD)
