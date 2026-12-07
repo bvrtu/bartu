@@ -1,7 +1,8 @@
 # Third-Party Notices
 
-Bartu contains no third-party source code in its own targets
-and no third-party assets. It bundles one prebuilt BSD-3-Clause component,
+Bartu contains no third-party source code in its own targets. Its only
+third-party asset is the Pixelify Sans font (SIL OFL 1.1, below). It bundles
+one prebuilt BSD-3-Clause component,
 listed under "Bundled components" below, and links Sparkle (MIT) for updates.
 
 ## Referenced for behaviour and concepts only (no code copied)
@@ -147,3 +148,13 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 (External components bundled with Sparkle carry their own notices in
 Sparkle's LICENSE file.)
+
+## Pixelify Sans (font)
+
+Used by the Pixel and Blocks themes. Bundled unmodified as
+`BartuKit/Resources/Fonts/PixelifySans.ttf`.
+
+Copyright 2021 The Pixelify Sans Project Authors
+(https://github.com/eifetx/Pixelify-Sans). Licensed under the SIL Open Font
+License, Version 1.1; the full license is in
+`BartuKit/Resources/Fonts/PixelifySans-OFL.txt`.

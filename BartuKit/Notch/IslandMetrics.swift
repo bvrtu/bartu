@@ -63,9 +63,9 @@ struct IslandMetrics: Sendable, Equatable {
     let bodyLineLimit: Int
     let showsSubtitle: Bool
 
-    var titleFont: NSFont { .systemFont(ofSize: titleSize, weight: titleWeight) }
-    var subtitleFont: NSFont { .systemFont(ofSize: subtitleSize, weight: .medium) }
-    var bodyFont: NSFont { .systemFont(ofSize: bodySize, weight: .regular) }
+    var titleFont: NSFont { IslandTypography.system(titleSize, titleWeight) }
+    var subtitleFont: NSFont { IslandTypography.system(subtitleSize, .medium) }
+    var bodyFont: NSFont { IslandTypography.system(bodySize, .regular) }
     var captionFont: NSFont { .systemFont(ofSize: captionSize, weight: .medium) }
     var badgeFont: NSFont { .monospacedDigitSystemFont(ofSize: badgeFontSize, weight: .semibold) }
 

@@ -31,6 +31,28 @@ struct IslandThemeTests {
         }
     }
 
+    @Test func everyThemeHasTextAndATypeface() {
+        #expect(IslandTheme.allCases.count == 12)
+        for theme in IslandTheme.allCases {
+            #expect(!theme.title.isEmpty && !theme.detail.isEmpty)
+        }
+        #expect(IslandTheme.pixel.typeface == .pixel && IslandTheme.blocks.typeface == .pixel)
+        #expect(IslandTheme.cartoon.typeface == .rounded)
+        #expect(IslandTheme.retro.tint != nil && IslandTheme.synthwave.tint == nil)
+    }
+
+    @Test func noiseIsDeterministicAndInRange() {
+        for x in -20..<20 {
+            let value = themeNoise(x, x * 3, 5)
+            #expect((0..<1).contains(value))
+            #expect(value == themeNoise(x, x * 3, 5))
+        }
+    }
+
+    @Test func pixelFontIsBundled() {
+        #expect(IslandFonts.pixel(size: 14, weight: .bold) != nil)
+    }
+
     @Test func monospacedThemes() {
         #expect(IslandTheme.ascii.isMonospaced && IslandTheme.terminal.isMonospaced)
         #expect(!IslandTheme.standard.isMonospaced && !IslandTheme.neon.isMonospaced)

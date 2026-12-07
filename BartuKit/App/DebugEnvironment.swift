@@ -42,6 +42,17 @@ final class DebugEnvironment {
     private func run(_ command: String) -> Bool {
         let env = env
         switch command {
+        case "fontProbe":
+            let font = IslandTypography.system(16, .semibold)
+            Log.app.notice("[Fonts] theme=\(IslandTheme.current.rawValue, privacy: .public) title=\(font.fontName, privacy: .public) pixel=\(IslandFonts.pixel(size: 16, weight: .semibold)?.fontName ?? "nil", privacy: .public)")
+            return true
+        case "muteReal":
+            // Visual checks: real notifications are dropped (fixtures still show).
+            env.router.demoMuted = true
+            return true
+        case "unmuteReal":
+            env.router.demoMuted = false
+            return true
         case let c where c.hasPrefix("theme:"):
             if let theme = IslandTheme(rawValue: String(c.dropFirst("theme:".count))) { env.settings.islandTheme = theme }
             return true

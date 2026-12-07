@@ -26,17 +26,27 @@ enum IslandTypography {
 
     static func font(_ font: NSFont) -> Font { Font(font as CTFont) }
 
-    /// System type, or SF Mono for monospaced themes (ASCII, Terminal).
+    /// The theme's typeface at a size and weight (system by default).
     static func system(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont {
-        IslandTheme.current.isMonospaced
-            ? NSFont.monospacedSystemFont(ofSize: size * 0.94, weight: weight)
-            : NSFont.systemFont(ofSize: size, weight: weight)
+        themed(size, weight) ?? NSFont.systemFont(ofSize: size, weight: weight)
     }
 
     static func digits(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont {
-        IslandTheme.current.isMonospaced
-            ? NSFont.monospacedSystemFont(ofSize: size * 0.94, weight: weight)
-            : NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
+        themed(size, weight) ?? NSFont.monospacedDigitSystemFont(ofSize: size, weight: weight)
+    }
+
+    private static func themed(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont? {
+        switch IslandTheme.current.typeface {
+        case .system:
+            return nil
+        case .monospaced:
+            return NSFont.monospacedSystemFont(ofSize: size * 0.94, weight: weight)
+        case .rounded:
+            let base = NSFont.systemFont(ofSize: size, weight: weight == .regular ? .medium : .bold)
+            return base.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: size) } ?? base
+        case .pixel:
+            return IslandFonts.pixel(size: size * 1.05, weight: weight)
+        }
     }
 }
 

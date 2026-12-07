@@ -1,10 +1,15 @@
 import SwiftUI
 
+/// Type family a theme draws text in.
+enum IslandTypeface: Sendable {
+    case system, monospaced, rounded, pixel
+}
+
 /// The island's overall look (Settings › Appearance › Theme). Independent
 /// of the surface (`IslandAppearance`): a theme sets the type, the colour
 /// of the content and a living layer drawn inside the open island.
 enum IslandTheme: String, CaseIterable, Identifiable, Sendable {
-    case standard, ascii, terminal, neon
+    case standard, ascii, terminal, neon, pixel, blocks, cartoon, retro, synthwave, cyberpunk, aurora, starfield
 
     var id: String { rawValue }
 
@@ -14,6 +19,14 @@ enum IslandTheme: String, CaseIterable, Identifiable, Sendable {
         case .ascii: "ASCII"
         case .terminal: "Terminal"
         case .neon: "Neon"
+        case .pixel: "Pixel"
+        case .blocks: "Blocks"
+        case .cartoon: "Cartoon"
+        case .retro: "Retro CRT"
+        case .synthwave: "Synthwave"
+        case .cyberpunk: "Cyberpunk"
+        case .aurora: "Aurora"
+        case .starfield: "Starfield"
         }
     }
 
@@ -23,14 +36,40 @@ enum IslandTheme: String, CaseIterable, Identifiable, Sendable {
         case .ascii: "Monospaced type over a slowly moving field of ASCII characters."
         case .terminal: "Green phosphor, scanlines and falling characters, like an old terminal."
         case .neon: "A glowing edge of colour that slowly travels around the island."
+        case .pixel: "Pixel type over a shimmering low-res plasma in a small palette."
+        case .blocks: "Chunky textured blocks, a strip of grassy ground and the odd glint — voxel-game style."
+        case .cartoon: "Bold outline, rounded type and drifting halftone dots, like a comic panel."
+        case .retro: "An amber monitor from the 80s: phosphor glow, scanlines and a rolling refresh band."
+        case .synthwave: "A striped sunset over a neon grid that rolls towards you."
+        case .cyberpunk: "Hazard yellow and cyan, corner brackets, scrolling hex and the occasional glitch."
+        case .aurora: "Slow ribbons of northern light washing across the island."
+        case .starfield: "Stars streaming past at warp speed."
+        }
+    }
+
+    var typeface: IslandTypeface {
+        switch self {
+        case .ascii, .terminal, .retro, .cyberpunk: .monospaced
+        case .pixel, .blocks: .pixel
+        case .cartoon: .rounded
+        default: .system
         }
     }
 
     /// Everything in monospaced type.
-    var isMonospaced: Bool { self == .ascii || self == .terminal }
+    var isMonospaced: Bool { typeface == .monospaced }
+
+    /// Text resolves out of random characters (terminal-like themes).
+    var decodesText: Bool { self == .ascii || self == .terminal || self == .retro || self == .cyberpunk }
 
     /// Phosphor colour content is tinted with (nil: untinted).
-    var tint: Color? { self == .terminal ? IslandThemePalette.phosphor : nil }
+    var tint: Color? {
+        switch self {
+        case .terminal: IslandThemePalette.phosphor
+        case .retro: IslandThemePalette.amber
+        default: nil
+        }
+    }
 
     /// The theme in effect while the island draws (read by the typography).
     nonisolated(unsafe) static var current: IslandTheme = .standard
@@ -38,11 +77,22 @@ enum IslandTheme: String, CaseIterable, Identifiable, Sendable {
 
 enum IslandThemePalette {
     static let phosphor = Color(red: 0.42, green: 1.0, blue: 0.55)
+    static let amber = Color(red: 1.0, green: 0.72, blue: 0.28)
     static let neon: [Color] = [
         Color(red: 1.0, green: 0.25, blue: 0.75), Color(red: 0.45, green: 0.35, blue: 1.0),
         Color(red: 0.2, green: 0.85, blue: 1.0), Color(red: 0.45, green: 1.0, blue: 0.6),
         Color(red: 1.0, green: 0.25, blue: 0.75),
     ]
+    /// A small 8-colour palette for the pixel plasma.
+    static let pixel: [Color] = [
+        Color(red: 0.11, green: 0.09, blue: 0.27), Color(red: 0.26, green: 0.15, blue: 0.45),
+        Color(red: 0.49, green: 0.18, blue: 0.55), Color(red: 0.8, green: 0.25, blue: 0.48),
+        Color(red: 0.98, green: 0.45, blue: 0.35), Color(red: 1.0, green: 0.73, blue: 0.3),
+        Color(red: 0.36, green: 0.82, blue: 0.75), Color(red: 0.2, green: 0.55, blue: 0.85),
+    ]
+    static let hotPink = Color(red: 1.0, green: 0.2, blue: 0.65)
+    static let cyan = Color(red: 0.15, green: 0.95, blue: 1.0)
+    static let hazard = Color(red: 0.98, green: 0.92, blue: 0.1)
 }
 
 /// Content styling for a theme (type design and tint).
@@ -50,7 +100,14 @@ struct IslandThemeContent: ViewModifier {
     let theme: IslandTheme
 
     func body(content: Content) -> some View {
-        let styled = content.fontDesign(theme.isMonospaced ? .monospaced : .default)
+        // Only set for system-derived designs: a design overrides custom
+        // fonts (the pixel face) back to the system font.
+        let design: Font.Design? = switch theme.typeface {
+        case .monospaced: .monospaced
+        case .rounded: .rounded
+        default: nil
+        }
+        let styled = content.fontDesign(design)
         if let tint = theme.tint {
             styled.colorMultiply(tint)
         } else {
@@ -71,23 +128,51 @@ struct IslandThemeLayer<S: Shape>: View {
         case .standard:
             EmptyView()
         case .ascii:
-            AsciiField(style: .plasma, color: .white, peakOpacity: 0.24)
-                .mask(fadeMask)
-                .padding(.top, topInset)
-                .clipShape(shape)
+            below(AsciiField(style: .plasma, color: .white, peakOpacity: 0.24))
         case .terminal:
-            ZStack {
+            below(ZStack {
                 AsciiField(style: .rain, color: IslandThemePalette.phosphor, peakOpacity: 0.3)
                 Scanlines()
                 RadialGradient(colors: [IslandThemePalette.phosphor.opacity(0.08), .clear],
                                center: .center, startRadius: 0, endRadius: 320)
-            }
-            .mask(fadeMask)
-            .padding(.top, topInset)
-            .clipShape(shape)
+            })
         case .neon:
             NeonEdge(shape: shape)
+        case .pixel:
+            ZStack {
+                below(PixelPlasma())
+                shape.stroke(IslandThemePalette.pixel[5].opacity(0.7), style: StrokeStyle(lineWidth: 2, dash: [4, 2]))
+            }
+        case .blocks:
+            below(BlockField(), fade: false)
+        case .cartoon:
+            ZStack {
+                below(Halftone(), fade: false)
+                shape.stroke(.white, lineWidth: 5)
+            }
+        case .retro:
+            below(RetroCRT(), fade: false)
+        case .synthwave:
+            ZStack {
+                below(SynthwaveScene(), fade: false)
+                shape.stroke(LinearGradient(colors: [.clear, IslandThemePalette.hotPink, IslandThemePalette.cyan],
+                                            startPoint: .top, endPoint: .bottom), lineWidth: 2)
+            }
+        case .cyberpunk:
+            below(CyberpunkHUD(), fade: false)
+        case .aurora:
+            below(AuroraRibbons())
+        case .starfield:
+            below(Starfield(), fade: false)
         }
+    }
+
+    /// Below the notch, clipped to the island, optionally fading in from the top.
+    private func below(_ view: some View, fade: Bool = true) -> some View {
+        view
+            .mask(fade ? AnyView(fadeMask) : AnyView(Color.black))
+            .padding(.top, topInset)
+            .clipShape(shape)
     }
 
     private var fadeMask: some View {
@@ -95,6 +180,31 @@ struct IslandThemeLayer<S: Shape>: View {
                                .init(color: .black, location: 1)],
                        startPoint: .top, endPoint: .bottom)
     }
+}
+
+/// A canvas redrawn on a timeline (paused with Reduce Motion).
+struct ThemeCanvas: View {
+    var fps: Double = 24
+    let draw: (inout GraphicsContext, CGSize, TimeInterval) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / fps, paused: reduceMotion)) { timeline in
+            Canvas(rendersAsynchronously: true) { context, size in
+                draw(&context, size, reduceMotion ? 12.5 : timeline.date.timeIntervalSinceReferenceDate)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Deterministic noise in 0…1 for integer coordinates.
+nonisolated func themeNoise(_ x: Int, _ y: Int, _ seed: Int = 0) -> Double {
+    var h = UInt64(bitPattern: Int64(x &* 374_761_393 &+ y &* 668_265_263 &+ seed &* 1_274_126_177))
+    h = (h ^ (h >> 13)) &* 1_274_126_177
+    h ^= h >> 16
+    return Double(h % 10_000) / 10_000
 }
 
 // MARK: - ASCII field
@@ -173,7 +283,7 @@ struct AsciiField: View {
 }
 
 /// Fine horizontal lines, like a CRT.
-private struct Scanlines: View {
+struct Scanlines: View {
     var body: some View {
         Canvas { context, size in
             var y: CGFloat = 0
@@ -223,7 +333,7 @@ struct IslandDecodingText: View {
     nonisolated static let noise = Array("!<>-_\\/[]{}=+*^?#%@01")
 
     var body: some View {
-        if IslandTheme.current.isMonospaced, !reduceMotion {
+        if IslandTheme.current.decodesText, !reduceMotion {
             TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
                 let progress = min(1, timeline.date.timeIntervalSince(start) / duration)
                 Text(Self.frame(text, progress: progress, seed: Int(timeline.date.timeIntervalSinceReferenceDate * 30)))

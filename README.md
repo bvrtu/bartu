@@ -59,14 +59,20 @@ pay, no accounts, no telemetry.
 
 <br clear="right">
 
-**Themes**
-- **Standard**, **ASCII** (monospaced type over a slowly moving field of
-  characters; text decodes in), **Terminal** (green phosphor, scanlines,
-  falling characters) and **Neon** (a glowing edge that travels around the
-  island). Settings › Appearance › Theme.
+**Themes** (Settings › Appearance › Theme)
+- **Standard**, **ASCII** (an animated field of characters; text decodes
+  in), **Terminal** (green phosphor, falling characters), **Neon** (a
+  glowing edge travelling around the island).
+- **Pixel** (pixel type over a low-res plasma), **Blocks** (textured
+  voxel-style blocks with a strip of grassy ground), **Cartoon** (bold
+  outline, rounded type, halftone dots), **Retro CRT** (amber monitor with
+  a rolling refresh band).
+- **Synthwave** (striped sun over a rolling neon grid), **Cyberpunk**
+  (hazard yellow, scrolling hex, glitches), **Aurora** (northern lights),
+  **Starfield** (warp-speed stars).
 
 <p align="center">
-  <img src="docs/images/themes.png" alt="Standard, ASCII, Terminal and Neon themes" width="760">
+  <img src="docs/images/themes.png" alt="The twelve themes" width="860">
 </p>
 
 **Dashboard** (click the notch)
