@@ -41,6 +41,13 @@ final class DebugEnvironment {
     private func run(_ command: String) -> Bool {
         let env = env
         switch command {
+        case let c where c.hasPrefix("learnBannerIcon:"):
+            // learnBannerIcon:<app name>=<png path> — as if a banner showed it.
+            let parts = String(c.dropFirst("learnBannerIcon:".count)).split(separator: "=", maxSplits: 1).map(String.init)
+            guard parts.count == 2, let image = NSImage(contentsOfFile: parts[1]) else { return true }
+            let learned = env.officialIcons.learnBannerIcon(image, appName: parts[0])
+            Log.app.notice("[Debug] learnBannerIcon \(parts[0], privacy: .public): \(learned, privacy: .public)")
+            return true
         case let c where c.hasPrefix("resolveIcon:"):
             // Resolves an app name through the full v2 pipeline (identity only).
             let name = String(c.dropFirst("resolveIcon:".count))

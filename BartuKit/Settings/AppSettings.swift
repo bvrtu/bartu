@@ -38,6 +38,7 @@ final class AppSettings {
         static let showGeometryOverlay = "debugShowGeometryOverlay"
         static let confirmedBannerOwner = "confirmedBannerOwnerBundleIdentifier"
         static let officialAppIcons = "downloadOfficialAppIcons"
+        static let bannerIcons = "captureBannerIcons"
         static let expandOnHover = "expandNotificationOnHover"
         static let volumeHUD = "showVolumeHUD"
         static let brightnessHUD = "showBrightnessHUD"
@@ -298,6 +299,13 @@ final class AppSettings {
         didSet { defaults.set(downloadOfficialAppIcons, forKey: Key.officialAppIcons) }
     }
 
+    /// Read the app icon from the macOS banner itself (Screen Recording):
+    /// only the icon square is captured, never the text. On by default;
+    /// does nothing without the permission.
+    var captureBannerIcons: Bool {
+        didSet { defaults.set(captureBannerIcons, forKey: Key.bannerIcons) }
+    }
+
     /// Opt-in: read macOS's local catalog of mirrored iPhone apps (needs Full
     /// Disk Access) for exact iOS identities and official icons. Off by
     /// default; notifications themselves never need it.
@@ -479,6 +487,7 @@ final class AppSettings {
         showGeometryOverlay = defaults.bool(forKey: Key.showGeometryOverlay)
         confirmedBannerOwnerBundleIdentifier = defaults.string(forKey: Key.confirmedBannerOwner)
         downloadOfficialAppIcons = defaults.object(forKey: Key.officialAppIcons) as? Bool ?? true
+        captureBannerIcons = defaults.object(forKey: Key.bannerIcons) as? Bool ?? true
         enhancedIPhoneIdentification = defaults.bool(forKey: Key.enhancedIPhoneIdentification)
         expandNotificationOnHover = defaults.object(forKey: Key.expandOnHover) as? Bool ?? true
         showVolumeHUD = defaults.object(forKey: Key.volumeHUD) as? Bool ?? true

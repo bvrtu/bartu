@@ -301,6 +301,10 @@ private struct NotificationsPane: View {
                     : "Links show only their domain. Nothing is fetched.")
             Toggle("Official app icons from the App Store", isOn: $settings.downloadOfficialAppIcons)
             Caption("For apps that aren't installed on this Mac (e.g. WhatsApp or Instagram mirrored from your iPhone), the official icon is looked up once with Apple's public App Store API and cached for 30 days. Only the app's bundle identifier or name is sent — never notification content. Off: a drawn placeholder is used.")
+            Toggle("Read icons from the macOS banner", isOn: $settings.captureBannerIcons)
+            Caption(CGPreflightScreenCaptureAccess()
+                    ? "The first time an app's icon is unknown, Bartu reads it from the small icon square of the macOS banner — any app, from iPhone or Mac. Only that square is captured, never the text, and it also tells which App Store listing is the app."
+                    : "Needs Screen Recording (Permissions). The first time an app's icon is unknown, Bartu reads it from the small icon square of the macOS banner — only that square, never the text.")
         }
         EnhancedIPhoneIdentificationSection(environment: environment)
         ApplicationsSection(environment: environment)

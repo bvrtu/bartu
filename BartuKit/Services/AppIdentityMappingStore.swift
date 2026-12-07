@@ -16,6 +16,9 @@ struct AppIdentityMapping: Codable, Equatable, Sendable {
         case exactLookup
         /// Unambiguous App Store name search.
         case verifiedSearch
+        /// App Store search result whose artwork is the icon the banner
+        /// itself showed (compared visually).
+        case bannerArtworkMatch
         /// The user picked the app (Settings › Applications › Resolve).
         case user
         /// The user chose a custom icon (no bundle id needed).

@@ -196,10 +196,10 @@ enum PermissionCenter {
                            status: resolve(raw(SFSpeechRecognizer.authorizationStatus()), needed: true),
                            anchor: "Privacy_SpeechRecognition", usedBy: [.tools]),
             PermissionItem(id: "screen", title: "Screen Recording",
-                           purpose: "Screenshots and text-from-screen, through macOS's own capture tool.",
+                           purpose: "Screenshots, text-from-screen, and reading app icons from banners.",
                            // macOS can't tell "denied" from "not asked" here.
                            status: resolve(CGPreflightScreenCaptureAccess() ? .granted : .notDetermined, needed: true),
-                           anchor: "Privacy_ScreenCapture", usedBy: [.tools]),
+                           anchor: "Privacy_ScreenCapture", usedBy: [.notifications, .tools]),
             PermissionItem(id: "audio", title: "System Audio Recording",
                            purpose: "The optional music visualizer (off by default). Audio is analysed in memory, never recorded.",
                            status: resolve(audio, needed: context.visualizer), anchor: "Privacy_AudioCapture", usedBy: [.media]),

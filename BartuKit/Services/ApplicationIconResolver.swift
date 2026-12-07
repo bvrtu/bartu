@@ -87,9 +87,9 @@ final class ApplicationIconResolver: ApplicationResolving {
             return ResolvedApplication(
                 displayName: appName ?? bundle?.displayName,
                 bundleIdentifier: identifier,
-                icon: icon,
+                icon: icon ?? appName.flatMap { officialIcons?.bannerIcon(appName: $0) },
                 isRunningLocally: false,
-                iconSource: icon == nil ? .monogram : .systemBundle,
+                iconSource: icon != nil ? .systemBundle : (appName.flatMap { officialIcons?.bannerIcon(appName: $0) } != nil ? .bannerCapture : .monogram),
                 confidence: confidence
             )
 
@@ -104,6 +104,10 @@ final class ApplicationIconResolver: ApplicationResolving {
             if let custom = officialIcons?.customIcon(appName: appName ?? identity.canonicalName) {
                 return ResolvedApplication(displayName: appName ?? identity.canonicalName, bundleIdentifier: nil, icon: custom,
                                            isRunningLocally: false, iconSource: .userCustomIcon, confidence: .high)
+            }
+            if let captured = officialIcons?.bannerIcon(appName: appName ?? identity.canonicalName) {
+                return ResolvedApplication(displayName: appName ?? identity.canonicalName, bundleIdentifier: nil, icon: captured,
+                                           isRunningLocally: false, iconSource: .bannerCapture, confidence: confidence)
             }
             return ResolvedApplication(
                 displayName: identity.canonicalName,
@@ -126,6 +130,10 @@ final class ApplicationIconResolver: ApplicationResolving {
             if let appName, let custom = officialIcons?.customIcon(appName: appName) {
                 return ResolvedApplication(displayName: appName, bundleIdentifier: nil, icon: custom,
                                            isRunningLocally: false, iconSource: .userCustomIcon, confidence: .high)
+            }
+            if let appName, let captured = officialIcons?.bannerIcon(appName: appName) {
+                return ResolvedApplication(displayName: appName, bundleIdentifier: nil, icon: captured,
+                                           isRunningLocally: false, iconSource: .bannerCapture, confidence: .unknown)
             }
             return ResolvedApplication(displayName: appName, bundleIdentifier: nil, icon: nil, isRunningLocally: false)
         }

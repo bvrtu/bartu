@@ -29,6 +29,10 @@ enum AppIconSource: String, Sendable, Codable, CaseIterable {
     /// An icon the user chose (image file or app bundle), for apps without
     /// public artwork.
     case userCustomIcon
+    /// The app's icon as the notification banner itself drew it (captured
+    /// from the screen): exact for any app, but small. Official artwork
+    /// replaces it when found.
+    case bannerCapture
     /// TEMPORARY: locally drawn stand-in for a known app, shown only until
     /// the official artwork arrives.
     case knownFallback
@@ -38,18 +42,19 @@ enum AppIconSource: String, Sendable, Codable, CaseIterable {
     /// Higher is better.
     var rank: Int {
         switch self {
-        case .installedBundle, .systemBundle: 6
-        case .mirroredLocalMetadata, .mirroredLocalCatalog: 5
-        case .officialCache, .appStoreLookup, .appStoreSearch: 4
-        case .userVerifiedMapping: 3
-        case .userCustomIcon: 2
+        case .installedBundle, .systemBundle: 7
+        case .mirroredLocalMetadata, .mirroredLocalCatalog: 6
+        case .officialCache, .appStoreLookup, .appStoreSearch: 5
+        case .userVerifiedMapping: 4
+        case .userCustomIcon: 3
+        case .bannerCapture: 2
         case .knownFallback: 1
         case .monogram: 0
         }
     }
 
     /// The app's real artwork (from its bundle, Apple, or the App Store).
-    var isOfficialArtwork: Bool { rank >= 3 }
+    var isOfficialArtwork: Bool { rank >= 4 }
 
     /// Resolution isn't finished: work remains (lookup, prewarm, or the user).
     var isTemporary: Bool { rank <= 1 }
@@ -62,6 +67,7 @@ enum AppIconSource: String, Sendable, Codable, CaseIterable {
         case .officialCache, .appStoreLookup, .appStoreSearch: .appStore
         case .userVerifiedMapping: .userVerified
         case .userCustomIcon: .custom
+        case .bannerCapture: .banner
         case .knownFallback, .monogram: .fallback
         }
     }
@@ -69,7 +75,7 @@ enum AppIconSource: String, Sendable, Codable, CaseIterable {
 
 /// Plain-language icon status (no technical provenance in normal UI).
 enum AppIconStatus: String, Sendable {
-    case installed, iPhoneExact, appStore, userVerified, custom, fallback
+    case installed, iPhoneExact, appStore, userVerified, custom, banner, fallback
 
     var label: String {
         switch self {
@@ -78,6 +84,7 @@ enum AppIconStatus: String, Sendable {
         case .appStore: "App Store"
         case .userVerified: "User Verified"
         case .custom: "Custom Icon"
+        case .banner: "From Notification"
         case .fallback: "Fallback"
         }
     }

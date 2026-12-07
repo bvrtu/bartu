@@ -97,7 +97,7 @@ enum SettingsPane: String, CaseIterable, Identifiable, Sendable {
             [.key(\.islandAppearance), .key(\.islandWidth), .key(\.animationIntensity), .key(\.interactionFeel), .key(\.density),
              .key(\.homeModuleOrder), .key(\.hiddenHomeModules), .key(\.idleNotchHoverEnabled), .key(\.notchHoverSensitivity), .key(\.longDwellOpensHome)]
         case .notifications:
-            [.key(\.expandNotificationOnHover), .key(\.richLinkPreviews), .key(\.downloadOfficialAppIcons),
+            [.key(\.expandNotificationOnHover), .key(\.richLinkPreviews), .key(\.downloadOfficialAppIcons), .key(\.captureBannerIcons),
              .key(\.enhancedIPhoneIdentification)]
         case .media:
             [.key(\.showNowPlaying), .key(\.systemWideNowPlaying), .key(\.showTrackChangePeek), .key(\.mediaSkipButtons),

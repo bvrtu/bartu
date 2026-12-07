@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Observation
 
 /// Connects notification sources to the presentation controller and applies
@@ -77,6 +77,32 @@ final class NotificationRouter {
                 )
             }
             #endif
+        }
+    }
+
+    /// The banner's own icon arrived (captured from the screen): show it
+    /// now, keep it for this app's next notifications, and — the first time —
+    /// let it pick the app's App Store listing for full-size artwork.
+    func bannerIconCaptured(_ notification: CapturedNotification, icon: NSImage) {
+        presentation.upgradeIcon(applicationKey: notification.applicationKey, icon: icon,
+                                 source: .bannerCapture, remoteBundleIdentifier: nil)
+        guard !notification.hasUnnamedSource, let officialIcons else { return }
+        guard officialIcons.learnBannerIcon(icon, appName: notification.appName) else { return }
+        guard notification.bundleIdentifier == nil else { return }
+        Task { [weak self] in
+            // A lookup started before the icon arrived may still be running.
+            var outcome = await officialIcons.resolveOfficial(appName: notification.appName, title: nil, body: nil,
+                                                              capturedAt: notification.receivedAt)
+            if outcome.artwork == nil {
+                outcome = await officialIcons.resolveOfficial(appName: notification.appName, title: nil, body: nil,
+                                                              capturedAt: notification.receivedAt)
+            }
+            guard let self, let artwork = outcome.artwork else { return }
+            self.presentation.upgradeIcon(applicationKey: notification.applicationKey, icon: artwork.icon,
+                                          source: artwork.source, remoteBundleIdentifier: artwork.bundleIdentifier,
+                                          confidence: artwork.confidence)
+            self.coverage?.recordUpgrade(applicationKey: notification.applicationKey, source: artwork.source,
+                                         iosBundleIdentifier: artwork.bundleIdentifier, confidence: artwork.confidence)
         }
     }
 

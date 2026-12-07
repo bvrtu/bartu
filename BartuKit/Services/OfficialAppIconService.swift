@@ -49,6 +49,8 @@ final class OfficialAppIconService {
     var storefronts: [String] { Array(NSOrderedSet(array: [country, AppStoreClient.fallbackCountry])) as? [String] ?? [country] }
 
     @ObservationIgnored let cache: OfficialArtworkCache
+    /// Icons captured from banners (any app, offline; see `BannerIconCapture`).
+    @ObservationIgnored let bannerIcons: BannerIconStore
     @ObservationIgnored let mappings: AppIdentityMappingStore
     @ObservationIgnored private let fetcher: HTTPFetching
     @ObservationIgnored private let remote: RemoteNotificationIdentityProvider?
@@ -75,9 +77,11 @@ final class OfficialAppIconService {
         remote: RemoteNotificationIdentityProvider? = nil,
         defaults: UserDefaults = .standard,
         mappings: AppIdentityMappingStore? = nil,
+        bannerIcons: BannerIconStore? = nil,
         now: @escaping () -> Date = Date.init
     ) {
         self.cache = cache
+        self.bannerIcons = bannerIcons ?? BannerIconStore()
         self.fetcher = fetcher
         self.remote = remote
         self.mappings = mappings ?? AppIdentityMappingStore(defaults: defaults, now: now)
@@ -94,7 +98,7 @@ final class OfficialAppIconService {
             if let entry = cache.entry(for: bundle) {
                 if entry.isStale { scheduleRefresh(bundle) }
                 return Artwork(icon: entry.image, bundleIdentifier: bundle, source: source,
-                               confidence: source == .userVerifiedMapping || source.rank >= 5 ? .exact : .high)
+                               confidence: source == .userVerifiedMapping || source.rank >= 6 ? .exact : .high)
             }
         }
         return nil
@@ -102,6 +106,26 @@ final class OfficialAppIconService {
 
     /// The user's custom icon for this name (offline, local).
     func customIcon(appName: String) -> NSImage? { mappings.customIcon(for: appName) }
+
+    /// The icon a banner from this app showed (offline, local).
+    func bannerIcon(appName: String) -> NSImage? { bannerIcons.icon(for: appName) }
+
+    /// A banner showed this app's icon. Kept for the next notifications, and
+    /// — when new — a reason to try the App Store again: the artwork now
+    /// tells which search result is the app.
+    @discardableResult
+    func learnBannerIcon(_ icon: NSImage, appName: String) -> Bool {
+        guard bannerIcons.store(icon, for: appName) else { return false }
+        let normalized = AppStoreClient.normalizedName(appName)
+        for storefront in storefronts {
+            let key = "search:\(storefront):" + normalized
+            retryAfter[key] = nil
+            searchFailures[key] = nil
+        }
+        revision += 1
+        record("Banner icon learned for \"\(appName)\"")
+        return true
+    }
 
     /// Mirrored iOS bundle ids (the provider's; replaceable in tests).
     @ObservationIgnored lazy var catalogBundleIdentifiers: () -> Set<String> = { [weak remote] in
@@ -192,6 +216,7 @@ final class OfficialAppIconService {
 
     func clearCache() {
         cache.removeAll()
+        bannerIcons.removeAll()
         mappings.removeAll()
         retryAfter.removeAll()
         lookupFailures.removeAll()
@@ -301,7 +326,19 @@ final class OfficialAppIconService {
             }
             do {
                 let results = AppStoreClient.parse(try await fetcher.data(from: url))
-                switch AppStoreClient.verifySearch(results, appName: appName) {
+                var verdict = AppStoreClient.verifySearch(results, appName: appName)
+                if case .accepted = verdict {} else if let app = await artworkMatch(results, appName: appName) {
+                    let (found, failure) = await artwork(for: app.bundleId, verifyingName: nil, appName: nil, mappingSource: nil)
+                    guard let found else { return .failed(failure ?? .networkLookupFailed) }
+                    mappings.record(name: appName, bundleIdentifier: app.bundleId, confidence: .high, source: .bannerArtworkMatch)
+                    record("Search \"\(appName)\" [\(storefront)]: \(app.bundleId) matched by the banner's icon")
+                    return .found(Artwork(icon: found.icon, bundleIdentifier: app.bundleId, source: .appStoreSearch))
+                }
+                if case .accepted(let app) = verdict, !(await artworkAgrees(app, appName: appName)) {
+                    record("Search \"\(appName)\" [\(storefront)]: \(app.bundleId) rejected, its artwork isn't the banner's icon")
+                    verdict = .noMatch
+                }
+                switch verdict {
                 case .accepted(let app):
                     let (found, failure) = await artwork(for: app.bundleId, verifyingName: nil, appName: nil, mappingSource: nil)
                     guard let found else { return .failed(failure ?? .networkLookupFailed) }
@@ -324,6 +361,36 @@ final class OfficialAppIconService {
         }
         if sawAmbiguous { return .failed(.ambiguousAppName) }
         return .failed(lastFailure ?? .identityUnavailable)
+    }
+
+    /// Most App Store results checked against the banner's icon.
+    static let artworkCandidateLimit = 8
+
+    /// The search result whose artwork is the icon the banner showed, if
+    /// one clearly is (needs a captured icon for this name).
+    private func artworkMatch(_ results: [AppStoreApp], appName: String) async -> AppStoreApp? {
+        guard let captured = bannerIcons.fingerprint(for: appName) else { return nil }
+        var candidates: [(id: Int, fingerprint: [Double])] = []
+        for (index, app) in results.prefix(Self.artworkCandidateLimit).enumerated() {
+            if let print = await thumbnailFingerprint(app) { candidates.append((index, print)) }
+        }
+        return BannerIconAnalysis.bestMatch(for: captured, among: candidates).map { results[$0] }
+    }
+
+    /// A name-verified result whose artwork is plainly another icon than the
+    /// banner's is the wrong app ("Drive" isn't Google Drive). No captured
+    /// icon, no thumbnail: agree (nothing says otherwise).
+    private func artworkAgrees(_ app: AppStoreApp, appName: String) async -> Bool {
+        guard let captured = bannerIcons.fingerprint(for: appName),
+              let print = await thumbnailFingerprint(app) else { return true }
+        return BannerIconAnalysis.distance(captured, print) <= BannerIconAnalysis.sameIconThreshold * 2.5
+    }
+
+    private func thumbnailFingerprint(_ app: AppStoreApp) async -> [Double]? {
+        guard let string = app.artworkUrl100 ?? app.artworkUrl60, let url = URL(string: string),
+              let data = try? await fetcher.data(from: url),
+              let image = NSImage(data: data)?.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
+        return BannerIconAnalysis.fingerprint(of: image)
     }
 
     private func markSearch(_ key: String, _ failure: IconResolutionFailure, _ message: String) {

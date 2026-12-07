@@ -78,6 +78,10 @@ final class AccessibilityNotificationSource: NotificationSource {
     /// history reveal (e.g. Notification Center opened), not new banners.
     @ObservationIgnored var bulkRevealThreshold = 5
     @ObservationIgnored var shouldSuppressNativeBanner: () -> Bool = { false }
+    /// Reads the app icon from the banner itself (nil: never).
+    @ObservationIgnored var bannerIconCapture: BannerIconCapture?
+    /// A banner's own icon, captured after the notification was emitted.
+    @ObservationIgnored var onBannerIcon: ((CapturedNotification, NSImage) -> Void)?
     /// Bundle identifiers to watch, most likely owner first.
     @ObservationIgnored var candidateBundleIdentifiers: () -> [String] = { NotificationProcesses.defaultCandidates }
 
@@ -424,7 +428,30 @@ final class AccessibilityNotificationSource: NotificationSource {
         Log.content(Log.parsing, "Captured content: title=\(parsed.title ?? "-") subtitle=\(parsed.subtitle ?? "-") body=\(parsed.body ?? "-")")
         continuation.yield(notification)
 
-        if shouldSuppressNativeBanner(), let handle = parsed.handle {
+        let suppress = shouldSuppressNativeBanner()
+        // Without real artwork yet, the banner on screen shows the app's
+        // icon: read it before the banner goes away (it's closed only after).
+        var wantsIcon = !notification.iconSource.isOfficialArtwork && notification.iconSource != .bannerCapture
+        #if DEBUG
+        // Exercises the capture on any banner (e.g. Script Editor's).
+        if UserDefaults.standard.bool(forKey: "debugForceBannerIconCapture") { wantsIcon = true }
+        #endif
+        if wantsIcon, let frame = parsed.frame, let capture = bannerIconCapture, capture.isEnabled(), capture.hasPermission {
+            let handle = parsed.handle
+            Task { @MainActor [weak self] in
+                let icon = await capture.captureIcon(banner: handle, frame: frame)
+                guard let self else { return }
+                if let icon {
+                    Log.parsing.info("Banner icon captured for \(notification.appName, privacy: .public)")
+                    self.onBannerIcon?(notification, icon)
+                } else {
+                    Log.parsing.info("Banner icon not captured for \(notification.appName, privacy: .public)")
+                }
+                if suppress, let handle { self.suppressor.suppress(handle) }
+            }
+            return
+        }
+        if suppress, let handle = parsed.handle {
             suppressor.suppress(handle)
         }
     }

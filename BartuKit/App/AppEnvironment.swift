@@ -151,6 +151,12 @@ final class AppEnvironment {
         router.officialIcons = officialIcons
         router.coverage = iconCoverage
         accessibilitySource.shouldSuppressNativeBanner = { settings.hideNativeBanner }
+        let bannerCapture = BannerIconCapture()
+        bannerCapture.isEnabled = { settings.captureBannerIcons }
+        accessibilitySource.bannerIconCapture = bannerCapture
+        accessibilitySource.onBannerIcon = { [weak router] notification, icon in
+            router?.bannerIconCaptured(notification, icon: icon)
+        }
         accessibilitySource.candidateBundleIdentifiers = {
             NotificationProcesses.candidates(confirmedOwner: settings.confirmedBannerOwnerBundleIdentifier)
         }
