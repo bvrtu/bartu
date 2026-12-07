@@ -33,6 +33,22 @@ struct ArtworkRekeyTests {
         #expect(artwork.image(for: module.current!) != nil)       // same while paused
     }
 
+    @Test func artworkThatArrivesUnderTheNewIdentifierStillShows() {
+        let (module, artwork) = make()
+        module.handleSystem(.playing(track("Song|Artist")))       // the song starts, no artwork yet
+        artwork.provide(png, for: track("item-42"))               // artwork lands with the real id first
+        #expect(artwork.image(for: module.current!) != nil)       // the island shows it right away
+        module.handleSystem(.playing(track("item-42")))
+        #expect(artwork.image(for: module.current!) != nil)
+    }
+
+    @Test func artworkForAnotherSongIsIgnored() {
+        let (module, artwork) = make()
+        module.handleSystem(.playing(track("a")))
+        artwork.provide(png, for: track("b", title: "Next Song"))
+        #expect(artwork.image(for: module.current!) == nil)
+    }
+
     @Test func aDifferentSongStillClearsIt() {
         let (module, artwork) = make()
         module.handleSystem(.playing(track("a")))

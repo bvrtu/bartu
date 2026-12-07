@@ -193,8 +193,18 @@ final class NowPlayingArtworkProvider {
 
     @ObservationIgnored private var generation = 0
 
+    /// The song the image belongs to, independent of identifier changes
+    /// ("title|artist" first, the content-item id later).
+    private(set) var songKey: String?
+
     func image(for content: NowPlayingContent) -> NSImage? {
-        content.trackIdentifier == trackIdentifier ? image : nil
+        guard image != nil else { return nil }
+        if content.trackIdentifier == trackIdentifier { return image }
+        return songKey != nil && Self.songKey(content) == songKey ? image : nil
+    }
+
+    nonisolated static func songKey(_ content: NowPlayingContent) -> String {
+        "\(content.player.bundleIdentifier)\u{1F}\(content.title)\u{1F}\(content.artist ?? "")"
     }
 
     #if DEBUG
@@ -202,6 +212,7 @@ final class NowPlayingArtworkProvider {
     func setDebugArtwork(_ image: NSImage?, for content: NowPlayingContent) {
         generation += 1
         trackIdentifier = content.trackIdentifier
+        songKey = Self.songKey(content)
         self.image = image
     }
     #endif
@@ -209,8 +220,11 @@ final class NowPlayingArtworkProvider {
     /// Artwork delivered by the system-wide source (no Apple Events).
     func expect(_ content: NowPlayingContent) {
         guard content.trackIdentifier != trackIdentifier else { return }
+        // Same song under a new identifier: keep its artwork.
+        if Self.songKey(content) == songKey { return adopt(content) }
         generation += 1
         trackIdentifier = content.trackIdentifier
+        songKey = Self.songKey(content)
         image = nil
     }
 
@@ -220,6 +234,7 @@ final class NowPlayingArtworkProvider {
     func adopt(_ content: NowPlayingContent) {
         guard let identifier = content.trackIdentifier, identifier != trackIdentifier else { return }
         trackIdentifier = identifier
+        songKey = Self.songKey(content)
     }
 
     func provide(_ data: Data, for trackIdentifier: String) {
@@ -228,10 +243,22 @@ final class NowPlayingArtworkProvider {
         image = NSImage(data: data)
     }
 
+    /// Artwork for a song, accepted when it is the song on screen — by
+    /// identifier or, when the identifier changed meanwhile, by song.
+    func provide(_ data: Data, for content: NowPlayingContent) {
+        guard content.trackIdentifier == trackIdentifier || Self.songKey(content) == songKey,
+              let image = NSImage(data: data) else { return }
+        generation += 1
+        if let identifier = content.trackIdentifier { trackIdentifier = identifier }
+        songKey = Self.songKey(content)
+        self.image = image
+    }
+
     func requestArtwork(for content: NowPlayingContent) {
         generation += 1
         let generation = generation
         trackIdentifier = content.trackIdentifier
+        songKey = Self.songKey(content)
         image = nil
         let player = content.player
         guard player.isScriptable else { return }

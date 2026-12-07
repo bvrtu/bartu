@@ -138,11 +138,11 @@ final class NowPlayingModule {
         guard let systemSource else { return }
         if prefersSystemSource(), !playerSources.isEmpty {
             systemSource.onEvent = { [weak self] event in self?.handleSystem(event) }
-            systemSource.onArtwork = { [weak self] data, identifier in
+            systemSource.onArtwork = { [weak self] data, content in
                 #if DEBUG
                 if self?.ignoresSources == true { return }
                 #endif
-                self?.artwork?.provide(data, for: identifier)
+                self?.artwork?.provide(data, for: content)
             }
             systemSource.start()
         } else {

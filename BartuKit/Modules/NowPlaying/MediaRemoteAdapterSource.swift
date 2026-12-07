@@ -103,7 +103,7 @@ final class MediaRemoteAdapterSource: NowPlayingSource {
     let name = "System Now Playing"
     var onEvent: ((NowPlayingPayload.Event) -> Void)?
     /// Artwork bytes for a track identifier.
-    var onArtwork: ((Data, String) -> Void)?
+    var onArtwork: ((Data, NowPlayingContent) -> Void)?
     /// The stream has reported at least one track: the adapter works.
     private(set) var isDelivering = false
 
@@ -123,6 +123,9 @@ final class MediaRemoteAdapterSource: NowPlayingSource {
     private var buffer = Data()
     private var lastPlayer: NowPlayingContent.Player?
     private var lastArtworkTrack: String?
+    /// The artwork last delivered (a new track's diff can arrive before its
+    /// artwork: the state still holds the previous one until it does).
+    private var lastArtworkData: Data?
     private var restarts = 0
     private var wantsRunning = false
 
@@ -168,6 +171,7 @@ final class MediaRemoteAdapterSource: NowPlayingSource {
         isDelivering = false
         lastPlayer = nil
         lastArtworkTrack = nil
+        lastArtworkData = nil
     }
 
     /// Runs a command; completion reports whether the adapter accepted it.
@@ -237,14 +241,18 @@ final class MediaRemoteAdapterSource: NowPlayingSource {
             isDelivering = true
             lastPlayer = content.player
             onEvent?(event)
+            // Delivered whenever the track *or* the artwork changes: the real
+            // artwork of a new song often lands after the song itself.
             if let identifier = content.trackIdentifier, let data = MediaRemotePayload.artwork(from: state),
-               identifier != lastArtworkTrack {
+               identifier != lastArtworkTrack || data != lastArtworkData {
                 lastArtworkTrack = identifier
-                onArtwork?(data, identifier)
+                lastArtworkData = data
+                onArtwork?(data, content)
             }
         case .stopped:
             lastPlayer = nil
             lastArtworkTrack = nil
+            lastArtworkData = nil
             onEvent?(event)
         }
     }
